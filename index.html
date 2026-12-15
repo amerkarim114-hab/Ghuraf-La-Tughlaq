@@ -3,50 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>غرفٌ لا تُغلق — أرشيف عامر كريم</title>
-<meta name="description" content="٥٦ عملًا في بيت واحد: متحف لومينا حبيبة، القصيدة، تسع وعشرون غرفة حزن، الرحلة، والقلوب. صور، وأغاني، وحركة.">
-<meta name="theme-color" content="#07060d">
-<meta property="og:title" content="غرفٌ لا تُغلق — أرشيف عامر كريم">
-<meta property="og:description" content="٥٦ عملًا في بيت واحد، مترابطين بفكرة واحدة.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060d'/%3E%3Cpath d='M32 50s-16-9.6-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 29c0 11.4-16 21-16 21z' fill='none' stroke='%23e8b75c' stroke-width='2.4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css">
+<title>غرفٌ لا تُغلق · Amer Karim</title>
+<meta name="description" content="قطعةٌ واحدة: خمسون وستُّ حكاية، صورٌ وأغانٍ وجُمل، في مشهدٍ واحد متّصل.">
+<meta name="theme-color" content="#05070f">
+<meta property="og:title" content="غرفٌ لا تُغلق · Amer Karim">
+<meta property="og:description" content="قطعةٌ واحدة متّصلة، على شكل مساء.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070f'/%3E%3Cpath d='M32 50s-16-9.6-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 29c0 11.4-16 21-16 21z' fill='none' stroke='%23ffb48a' stroke-width='2.4'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/piece.css">
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span></div>
-<div class="grain" aria-hidden="true"></div>
-<canvas id="dust" aria-hidden="true"></canvas>
 
-<header class="bar">
-  <a class="brand" href="#/" aria-label="الرئيسية">
-    <span class="brand-mark">عامر كريم</span>
-    <span class="brand-sub">غرفٌ لا تُغلق</span>
-  </a>
-  <nav class="nav" id="nav"></nav>
-  <div class="bar-tools">
-    <a class="chip" href="#/museum">دخول المتحف</a>
-  </div>
-</header>
+<canvas id="sky" aria-hidden="true"></canvas>
 
-<main id="app"></main>
+<div class="mark">AMER&nbsp;KARIM</div>
+<button id="snd" type="button">🔈 شغّل الأغنية</button>
 
-<footer class="foot">
-  <div class="foot-rule"></div>
-  <p class="foot-sig">عامر كريم — <span>٥٦ عملًا</span> في بيت واحد.</p>
-  <p class="foot-line">صُنع ليكون مقروءًا ببطء.</p>
-</footer>
+<main id="flow" aria-label="المشهد"></main>
 
-<div class="player" id="player" hidden>
-  <button class="pl-btn" id="pl-toggle" aria-label="تشغيل">▶</button>
-  <div class="pl-meta"><span class="pl-title" id="pl-title">—</span><span class="pl-sub" id="pl-sub"></span></div>
-  <div class="pl-bar"><span id="pl-progress"></span></div>
-  <button class="pl-skip" id="pl-next" aria-label="التالي">‹</button>
-</div>
+<div class="prog" aria-hidden="true"><span id="progbar"></span></div>
+<p class="cue" id="cue">انزل ↓</p>
 
-<script src="/assets/data.js"></script>
-<script src="/assets/app.js"></script>
+<script src="/assets/piece.js"></script>
 </body>
 </html>
