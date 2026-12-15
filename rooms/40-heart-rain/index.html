@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heart Rain | AMER KARIM</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,Segoe UI,Arial,sans-serif;overflow:hidden}
+.brand{position:fixed;left:18px;top:12px;z-index:9;font-weight:800;letter-spacing:3px;font-size:15px}
+.credit{position:fixed;left:18px;bottom:10px;z-index:9;font-size:12px;opacity:.75}
+button{border:0;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer}body{background:radial-gradient(ellipse at 50% 120%,#5a0f3d,#14040f 70%);color:#ffd9ec}.brand{color:#fff}canvas{position:fixed;inset:0;touch-action:none}
+#in{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);z-index:9;display:flex;gap:8px}#in input{background:#2a0b20cc;border:1px solid #ff5fa2;color:#fff;border-radius:20px;padding:9px 16px;outline:0;width:230px}#in button{background:#ff3d8d;color:#fff}
+#big{position:fixed;left:0;right:0;top:34%;text-align:center;font:800 64px Georgia,serif;color:#fff;text-shadow:0 0 30px #ff2d86;z-index:5;pointer-events:none;letter-spacing:2px}</style></head><body>
+<div class="brand">AMER KARIM</div><div class="credit">Idea: CodeWithAyansh (romantic heart effects). Code written by Amer Karim.</div>
+<canvas id="c"></canvas><div id="big">Type a name</div><div id="in"><input id="nm" maxlength="18" placeholder="Type a name..." autocomplete="off"><button id="go">Show</button></div>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');let W,H,dpr=1;function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+const hearts=[],parts=[];const pink=['#ff3d8d','#ff7ab6','#ff2d55','#ffb3d1','#ff5fa2','#c9184a'];
+function hp(x,y,s,c,a,rot){g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);g.globalAlpha=a;g.fillStyle=c;g.beginPath();g.moveTo(0,.3);g.bezierCurveTo(-1,-.4,-.5,-1,0,-.45);g.bezierCurveTo(.5,-1,1,-.4,0,.3);g.fill();g.restore()}
+function spawn(){hearts.push({x:Math.random()*W,y:-30,s:8+Math.random()*26,v:.8+Math.random()*2.2,c:pink[Math.random()*pink.length|0],sw:Math.random()*6,ph:Math.random()*6,r:(Math.random()-.5)*.6})}
+let mouse={x:-999,y:-999};const warm=+new URLSearchParams(location.search).get('warm')|0;
+addEventListener('pointermove',e=>mouse={x:e.clientX,y:e.clientY});
+addEventListener('pointerdown',e=>{for(let i=0;i<24;i++){const a=Math.random()*6.283,v=2+Math.random()*5;parts.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:6+Math.random()*10,c:pink[i%6],l:1})}});
+const nm=document.getElementById('nm'),big=document.getElementById('big');function show(){big.textContent=(nm.value.trim()||'Type a name')+(nm.value.trim()?' \u2764':'')}
+nm.oninput=show;document.getElementById('go').onclick=()=>{show();for(let i=0;i<60;i++)spawn()};
+let t=0;function step(){g.clearRect(0,0,W,H);t++;if(t%3==0)spawn();
+ for(let i=hearts.length-1;i>=0;i--){const h=hearts[i];h.y+=h.v;h.x+=Math.sin(t*.03+h.ph)*h.sw*.15;const dx=h.x-mouse.x,dy=h.y-mouse.y,d=Math.hypot(dx,dy);if(d<120){h.x+=dx/d*3;h.y+=dy/d*1.5}
+  hp(h.x,h.y,h.s,h.c,.85,h.r+Math.sin(t*.04+h.ph)*.3);if(h.y>H+40)hearts.splice(i,1)}
+ for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.l-=.02;hp(p.x,p.y,p.s,p.c,Math.max(0,p.l),0);if(p.l<=0)parts.splice(i,1)}
+ g.shadowBlur=0}
+for(let i=0;i<warm;i++)step();function loop(){step();requestAnimationFrame(loop)}loop();
+</script></body></html>

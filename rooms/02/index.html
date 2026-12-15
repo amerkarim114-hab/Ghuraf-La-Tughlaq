@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" href="/02/favicon.svg" type="image/svg+xml">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f0e7" />
+  <meta name="description" content="A quiet little museum for the people, places, and moments worth keeping." />
+  <title>The Museum of Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f0e7;
+      --paper-deep: #eae3d5;
+      --ink: #292620;
+      --muted: #777065;
+      --wine: #723b3b;
+      --wine-dark: #552c2d;
+      --brass: #b78e54;
+      --line: rgba(76, 64, 49, .18);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(85, 67, 43, .055) .65px, transparent .65px);
+      background-size: 7px 7px;
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .page-shell { width: min(1180px, calc(100% - 64px)); margin: 0 auto; }
+    .masthead {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      gap: 24px;
+    }
+    .wordmark { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .seal {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border: 1px solid var(--brass); border-radius: 50%; color: var(--wine);
+      font-family: var(--serif); font-size: 18px; line-height: 1;
+    }
+    .wordmark-text { font-size: 10px; font-weight: 700; letter-spacing: .19em; line-height: 1.45; text-transform: uppercase; }
+    .wordmark-text span { display: block; color: var(--muted); font-size: 8px; font-weight: 500; letter-spacing: .23em; }
+    .nav-links { display: flex; gap: 34px; align-items: center; }
+    .nav-links a { color: #625c51; font-size: 11px; text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--wine); }
+    .collection-count { color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+    .hero { padding: 104px 0 94px; display: grid; grid-template-columns: 1.25fr .75fr; align-items: end; gap: 8%; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--wine); font-size: 9px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 30px; height: 1px; background: var(--brass); }
+    h1 { max-width: 690px; margin: 24px 0 22px; font-family: var(--serif); font-size: clamp(54px, 7vw, 88px); font-weight: 500; letter-spacing: -.055em; line-height: .99; }
+    h1 em { color: var(--wine); font-weight: 500; }
+    .hero-copy { max-width: 360px; padding-bottom: 6px; }
+    .hero-copy p { margin: 0 0 26px; color: #655f55; font-family: var(--serif); font-size: 19px; line-height: 1.65; }
+    .visit-link { display: inline-flex; align-items: center; gap: 14px; padding-bottom: 7px; border-bottom: 1px solid var(--brass); color: var(--wine-dark); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-decoration: none; text-transform: uppercase; }
+    .visit-link span { font-size: 16px; transition: transform .2s; }
+    .visit-link:hover span { transform: translateY(3px); }
+    .gallery-section { padding: 28px 0 108px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 0 0 34px; }
+    .section-heading h2 { margin: 9px 0 0; font-family: var(--serif); font-size: clamp(29px, 4vw, 42px); font-weight: 500; letter-spacing: -.035em; }
+    .section-heading p { max-width: 240px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; text-align: right; }
+    .gallery-grid { display: grid; grid-template-columns: 1.12fr .88fr 1fr; gap: 25px; align-items: start; }
+    .memory-card:nth-child(2) { margin-top: 42px; }
+    .memory-card:nth-child(3) { margin-top: 13px; }
+    .frame-outer { position: relative; padding: 10px; background: linear-gradient(145deg, #c19a61, #8a663e 22%, #d5b77f 43%, #957044 72%, #c7a46d); box-shadow: 0 9px 18px rgba(42, 32, 21, .11), inset 0 0 0 1px rgba(255,255,255,.4); }
+    .frame-inner { position: relative; aspect-ratio: 4 / 4.8; overflow: hidden; display: grid; place-items: center; background: #e6dfd2; border: 1px solid rgba(67, 51, 31, .46); }
+    .memory-card:nth-child(2) .frame-inner { aspect-ratio: 4 / 4.4; }
+    .memory-card:nth-child(3) .frame-inner { aspect-ratio: 4 / 5; }
+    .frame-inner::before, .frame-inner::after { content: ""; pointer-events: none; position: absolute; inset: 8px; border: 1px solid rgba(111, 82, 45, .24); z-index: 1; }
+    .frame-inner::after { inset: 13px; border-color: rgba(255,255,255,.43); }
+    .frame-inner.has-image { background: #d8cfbf; }
+    .frame-inner img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .frame-inner.has-image img { display: block; }
+    .empty-frame { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 17px; color: #82796b; text-align: center; transition: opacity .2s; }
+    .has-image .empty-frame { opacity: 0; pointer-events: none; }
+    .plus-mark { width: 38px; height: 38px; border: 1px solid rgba(130, 121, 107, .45); border-radius: 50%; display: grid; place-items: center; color: var(--wine); font-family: var(--serif); font-size: 24px; font-weight: 400; }
+    .empty-frame span:last-child { max-width: 135px; font-family: var(--serif); font-size: 16px; font-style: italic; line-height: 1.4; }
+    .photo-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); border: 0; }
+    .frame-action { position: absolute; z-index: 2; right: 19px; bottom: 18px; display: none; padding: 8px 11px; border: 1px solid rgba(255,255,255,.65); background: rgba(34, 31, 27, .73); color: #fff; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .frame-inner.has-image .frame-action { display: block; }
+    .frame-action:hover { background: var(--wine-dark); }
+    .frame-action:focus-visible, .visit-link:focus-visible, .nav-links a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+    .memory-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 17px; }
+    .memory-meta h3 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+    .memory-meta span { color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .memory-note { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .note-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; margin: 0 0 100px; padding: 27px 31px; border: 1px solid var(--line); background: rgba(234, 227, 213, .62); }
+    .note-panel p { margin: 0; color: #665f53; font-family: var(--serif); font-size: 19px; font-style: italic; line-height: 1.5; }
+    .note-panel span { color: var(--wine); font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .footer .seal { width: 28px; height: 28px; font-size: 15px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 760px) {
+      .page-shell { width: min(100% - 40px, 560px); }
+      .masthead { min-height: 68px; }
+      .collection-count { display: none; }
+      .nav-links { gap: 18px; }
+      .nav-links a { font-size: 10px; }
+      .hero { padding: 77px 0 69px; grid-template-columns: 1fr; gap: 22px; }
+      h1 { font-size: clamp(54px, 13vw, 78px); }
+      .hero-copy { max-width: 440px; }
+      .hero-copy p { font-size: 17px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 10px; }
+      .section-heading p { max-width: 330px; text-align: left; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+      .memory-card:nth-child(2), .memory-card:nth-child(3) { margin-top: 0; }
+      .memory-card:nth-child(3) { grid-column: 1 / 2; }
+      .frame-outer { padding: 7px; }
+      .frame-inner::before { inset: 6px; }
+      .frame-inner::after { inset: 10px; }
+      .memory-meta { display: block; }
+      .memory-meta h3 { font-size: 17px; }
+      .memory-meta span { display: block; margin-top: 5px; }
+      .note-panel { margin-bottom: 65px; padding: 22px; grid-template-columns: 1fr; gap: 14px; }
+      .note-panel p { font-size: 17px; }
+    }
+    @media (max-width: 390px) {
+      .page-shell { width: calc(100% - 32px); }
+      .wordmark-text { font-size: 9px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:last-child { display: none; }
+      .gallery-grid { gap: 24px 12px; }
+      .memory-meta h3 { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <a class="wordmark" href="#top" aria-label="The Museum of Memories, home">
+        <span class="seal" aria-hidden="true">M</span>
+        <span class="wordmark-text">The Museum of Memories<span>A collection of a life</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#collection">The collection</a>
+        <a href="#about">About this place</a>
+      </nav>
+      <span class="collection-count">Private collection · No. 001</span>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">A little place to remember</div>
+          <h1 id="hero-title">Some things deserve<br />a room of <em>their own.</em></h1>
+        </div>
+        <div class="hero-copy">
+          <p>A small museum for the people, places, and passing moments you want to keep close.</p>
+          <a class="visit-link" href="#collection">Wander through <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="collection" aria-labelledby="collection-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">The first gallery</div>
+            <h2 id="collection-title">A life, in little pieces</h2>
+          </div>
+          <p>Every frame is waiting for a memory of your own.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="memory-card">
+            <div class="frame-outer">
+              <div class="frame-inner" data-frame="people">
+                <img alt="" />
+                <div class="empty-frame" aria-hidden="true"><span class="plus-mark">+</span><span>A photograph goes here</span></div>
+                <button class="frame-action" type="button" aria-label="Change photograph for The people who feel like home">Change photo</button>
+                <label class="sr-only" for="photo-people">Choose a photograph for The people who feel like home</label>
+                <input class="photo-input" id="photo-people" type="file" accept="image/*" />
+              </div>
+            </div>
+            <div class="memory-meta"><h3>The people who feel like home</h3><span>Room I · Belonging</span></div>
+            <p class="memory-note">For all the faces you never want to forget.</p>
+          </article>
+
+          <article class="memory-card">
+            <div class="frame-outer">
+              <div class="frame-inner" data-frame="places">
+                <img alt="" />
+                <div class="empty-frame" aria-hidden="true"><span class="plus-mark">+</span><span>A photograph goes here</span></div>
+                <button class="frame-action" type="button" aria-label="Change photograph for Somewhere you still carry">Change photo</button>
+                <label class="sr-only" for="photo-places">Choose a photograph for Somewhere you still carry</label>
+                <input class="photo-input" id="photo-places" type="file" accept="image/*" />
+              </div>
+            </div>
+            <div class="memory-meta"><h3>Somewhere you still carry</h3><span>Room II · Elsewhere</span></div>
+            <p class="memory-note">A window into the places that stay with you.</p>
+          </article>
+
+          <article class="memory-card">
+            <div class="frame-outer">
+              <div class="frame-inner" data-frame="moments">
+                <img alt="" />
+                <div class="empty-frame" aria-hidden="true"><span class="plus-mark">+</span><span>A photograph goes here</span></div>
+                <button class="frame-action" type="button" aria-label="Change photograph for An ordinary kind of magic">Change photo</button>
+                <label class="sr-only" for="photo-moments">Choose a photograph for An ordinary kind of magic</label>
+                <input class="photo-input" id="photo-moments" type="file" accept="image/*" />
+              </div>
+            </div>
+            <div class="memory-meta"><h3>An ordinary kind of magic</h3><span>Room III · Everyday</span></div>
+            <p class="memory-note">The quiet moments that turned out to mean everything.</p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="note-panel" id="about">
+        <p>“Memory is the diary we all carry about with us.”</p>
+        <span>A place for what matters</span>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Open whenever you need to remember</span>
+      <span class="seal" aria-hidden="true">M</span>
+      <span>Curated with love · Est. 2026</span>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('.memory-card').forEach((card) => {
+      const frame = card.querySelector('.frame-inner');
+      const input = card.querySelector('.photo-input');
+      const image = card.querySelector('img');
+      const changeButton = card.querySelector('.frame-action');
+      const title = card.querySelector('h3').textContent;
+
+      frame.addEventListener('click', (event) => {
+        if (!event.target.closest('.frame-action')) input.click();
+      });
+      changeButton.addEventListener('click', () => input.click());
+      input.addEventListener('change', () => {
+        const file = input.files && input.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        if (image.dataset.objectUrl) URL.revokeObjectURL(image.dataset.objectUrl);
+        const objectUrl = URL.createObjectURL(file);
+        image.src = objectUrl;
+        image.dataset.objectUrl = objectUrl;
+        image.alt = title + ' — selected memory photograph';
+        frame.classList.add('has-image');
+      });
+    });
+  </script>
+</body>
+</html>

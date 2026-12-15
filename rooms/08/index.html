@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مساءٌ لم يُكمل نهاره · Amer Karim</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#05070f;touch-action:none;user-select:none;-webkit-user-select:none}
+body{font-family:'Amiri','Noto Naskh Arabic',serif;color:#e9dfd2}
+#sky{position:fixed;inset:0;width:100%;height:100%}
+.stage{position:fixed;inset:0;pointer-events:none}
+.ph{position:absolute;bottom:13svh;height:48svh;width:auto;will-change:transform,opacity,filter;transform-origin:50% 100%}
+#child{height:36svh;bottom:15svh}
+.brand{position:fixed;top:max(12px,env(safe-area-inset-top));left:14px;direction:ltr;font:600 13px/1 Georgia,serif;letter-spacing:.18em;color:#c9b9a8;opacity:.75;z-index:5}
+#verses{position:fixed;inset:0;pointer-events:none;z-index:3}
+.v{position:absolute;white-space:nowrap;font-family:'Aref Ruqaa','Amiri',serif;color:#f3e6d3;opacity:0;text-shadow:0 0 18px rgba(255,170,120,.35),0 2px 30px #000;will-change:opacity,transform,filter}
+.v span{display:inline-block;will-change:transform,opacity}
+.hint{position:fixed;left:0;right:0;bottom:max(86px,calc(env(safe-area-inset-bottom) + 80px));text-align:center;font:italic 400 17px 'Amiri',serif;color:#d9c8b4;z-index:6;pointer-events:none;transition:opacity .4s}
+#track{position:fixed;pointer-events:auto;left:8vw;right:8vw;bottom:max(46px,calc(env(safe-area-inset-bottom) + 40px));height:44px;z-index:6;touch-action:none;direction:ltr}
+#track:before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:linear-gradient(90deg,#6b7aa8,#ffb48a);opacity:.55;border-radius:2px}
+#fill{position:absolute;left:0;top:20px;height:4px;width:0;background:linear-gradient(90deg,#7c8cc0,#ffc79d);border-radius:3px;box-shadow:0 0 12px #ffb48a88}
+#knob{position:absolute;top:6px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2dc,#ffb48a 60%,#a85c4a);box-shadow:0 0 22px #ffb48aaa;left:0}
+.lab{position:fixed;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));font:400 13px 'Amiri',serif;color:#a99a8a;z-index:6;pointer-events:none}
+#labL{right:8vw}#labR{left:8vw}
+#snd{position:fixed;top:max(8px,env(safe-area-inset-top));right:12px;z-index:9;background:rgba(10,14,28,.55);border:1px solid #ffb48a66;color:#f3e6d3;border-radius:22px;padding:9px 16px;font:400 15px 'Amiri',serif;backdrop-filter:blur(6px);touch-action:manipulation}
+#snd.on{background:rgba(255,180,138,.2)}
+#end{position:fixed;left:0;right:0;top:23%;transform:translateY(-50%);text-align:center;font-family:'Aref Ruqaa',serif;font-size:clamp(24px,7vw,40px);color:#ffe9cf;opacity:0;z-index:4;pointer-events:none;text-shadow:0 0 30px #ff9d6e99;line-height:1.7}
+.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 40%,rgba(2,3,10,.75));z-index:2}
+html,body{height:auto;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;user-select:auto;-webkit-user-select:auto}
+#scene{position:fixed;inset:0;z-index:1}
+#sp{height:100svh;position:relative}
+#cue{position:fixed;top:max(46px,calc(env(safe-area-inset-top) + 38px));left:0;right:0;text-align:center;z-index:8;font:400 14px 'Amiri',serif;color:#e6d3bd;opacity:.85;transition:opacity .4s;cursor:pointer}
+#cue i{display:block;font-style:normal;animation:nud 1.8s infinite}
+@keyframes nud{50%{transform:translateY(5px)}}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:20;background:rgba(255,255,255,.06);direction:rtl}
+#prog b{display:block;height:100%;width:0;background:linear-gradient(270deg,#7c8cc0,#ffb48a)}
+#story{position:relative;z-index:5}
+.beat{position:relative;height:100svh;display:flex;align-items:center;justify-content:center;padding:0 26px}
+.beat.t{align-items:flex-start;padding-top:13svh}
+.beat.b{align-items:flex-end;padding-bottom:13svh}
+.bg{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.beat.on .bg,#coda.on .bg{opacity:1}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);filter:saturate(.9) contrast(1.03)}
+.beat.on .shot{animation:kb 30s ease-out forwards}
+@keyframes kb{from{transform:scale(1.05) translateY(0)}to{transform:scale(1.15) translateY(-1.5%)}}
+.grd{position:absolute;inset:0;background:radial-gradient(ellipse 72% 58% at 50% 48%,rgba(4,6,16,.34),rgba(4,6,16,.06) 62%,rgba(4,6,16,.45)),linear-gradient(180deg,rgba(4,6,16,.6),rgba(4,6,16,.12) 38%,rgba(4,6,16,.42) 72%,rgba(4,6,16,.9))}
+.grd.d{background:linear-gradient(180deg,rgba(3,4,10,.86),rgba(3,4,10,.72) 50%,rgba(3,4,10,.96))}
+.line{position:relative;z-index:2;max-width:540px;text-align:center;opacity:0;transform:translateY(16px);transition:opacity 1.1s ease,transform 1.1s ease}
+.beat.on .line{opacity:1;transform:none}
+.ln{font-family:'Aref Ruqaa','Amiri',serif;font-size:clamp(18px,5vw,26px);text-wrap:balance;line-height:1.95;color:#fbf0e0;text-shadow:0 2px 26px rgba(0,0,0,.95),0 0 60px rgba(0,0,0,.85),0 0 90px rgba(255,150,100,.25)}
+.ln+.ln{margin-top:.25em;padding-right:8%}
+.ln em{font-style:normal;color:#ffdcbb;text-shadow:0 0 20px rgba(255,170,120,.45),0 2px 26px rgba(0,0,0,.95)}
+.w{display:inline-block;margin-inline-start:.26em;opacity:0;transform:translateY(10px);filter:blur(7px);transition:opacity .85s ease,transform .85s ease,filter .85s ease;transition-delay:calc(var(--i)*80ms)}
+.beat.on .w{opacity:1;transform:none;filter:none}
+.fig{position:fixed;bottom:0;width:auto;opacity:0;transition:opacity 1.6s ease;z-index:1;filter:saturate(.55) brightness(.8) contrast(1.02);-webkit-mask-image:radial-gradient(ellipse 52% 58% at 50% 42%,#000 32%,transparent 76%);mask-image:radial-gradient(ellipse 52% 58% at 50% 42%,#000 32%,transparent 76%);pointer-events:none}
+.beat.on .fig{opacity:.42}
+.fig.l{left:-8vw}.fig.r{right:-8vw}.fig.c{left:50%;transform:translateX(-50%)}
+#coda{position:relative;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 30px;text-align:center}
+#coda .fin{position:relative;z-index:2;font:400 clamp(26px,8vw,38px)/2 'Aref Ruqaa',serif;color:#ffe9cf;text-shadow:0 2px 30px #000,0 0 60px rgba(255,150,110,.3)}
+#coda button{position:relative;z-index:2;background:rgba(10,14,28,.5);border:1px solid #ffb48a55;color:#f3e6d3;border-radius:22px;padding:10px 22px;font:400 15px 'Amiri';backdrop-filter:blur(6px)}
+.photo{position:fixed;z-index:1;opacity:0;pointer-events:none;transition:opacity 1.5s ease,transform 1.8s ease;transform:scale(1.03);-webkit-mask-image:url(mask3.png);-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-image:url(mask3.png);mask-size:100% 100%;mask-repeat:no-repeat}
+.photo.full{inset:0;width:100%!important;height:100%;-webkit-mask-image:none;mask-image:none}
+.photo.full img{width:100%;height:100%;object-fit:cover;object-position:32% 30%;filter:saturate(.92) brightness(.8) contrast(1.02)}
+.photo.full:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,16,.55),rgba(4,6,16,.05) 30%,rgba(4,6,16,.45) 62%,rgba(4,6,16,.95))}
+.beat.on .photo{opacity:1;transform:none}
+.photo img{display:block;width:100%;height:auto;filter:saturate(1.02) contrast(1.04) brightness(1.06)}
+.photo:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 64px 24px rgba(255,172,124,.16);mix-blend-mode:soft-light}
+#grain{position:fixed;inset:-60%;z-index:3;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.6'/></svg>");animation:gr 1.1s steps(5) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-1.5%,1%)}50%{transform:translate(1%,-1.5%)}75%{transform:translate(-1%,1.5%)}100%{transform:translate(0,0)}}
+#bloom{position:fixed;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:calc(.05 + var(--lvl,0)*.42);background:radial-gradient(ellipse 58% 44% at 50% 44%,rgba(255,196,150,.5),rgba(255,120,80,.14) 48%,transparent 74%);transition:opacity .12s linear}
+#vign{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse 80% 64% at 50% 48%,transparent 42%,rgba(2,3,10,.5) 88%,rgba(2,3,10,.78))}
+body.scored .w{transition-delay:0s!important}
+body.scored .beat.on .w{opacity:0;transform:translateY(10px);filter:blur(7px)}
+body.scored .beat.on .w.show{opacity:1;transform:none;filter:none}
+</style>
+</head>
+<body>
+<div id="prog"><b></b></div>
+<div id="scene">
+<canvas id="sky"></canvas>
+<div class="vig"></div>
+<div class="stage">
+  <img id="child" class="ph" src="/08/child.webp" alt="" draggable="false">
+  <img id="adult" class="ph" src="/08/adult.webp" alt="" draggable="false">
+</div>
+<div id="verses"></div>
+<div id="end"></div>
+</div>
+<div id="grain"></div><div id="bloom"></div><div id="vign"></div>
+<div class="brand">AMER KARIM</div>
+<button id="snd" type="button">🔈 شغّل الأغنية</button>
+<div id="scene2" style="position:fixed;inset:0;z-index:1;pointer-events:none"><div class="hint" id="hint">اسحب النقطة… قرّبهما من بعض</div>
+<div id="track"><div id="fill"></div><div id="knob"></div></div>
+<span class="lab" id="labL">اللحظة</span><span class="lab" id="labR">الغياب</span>
+</div>
+<div id="cue"><i>↓</i>المساء كاملًا</div>
+<div id="sp"></div>
+<main id="story"></main>
+<audio id="song" src="/08/8-song.mp3" preload="none" loop></audio>
+<script src="/08/poem.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const cv=$('sky'),cx=cv.getContext('2d');
+let W,H,DPR=Math.min(devicePixelRatio||1,2);
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',rs);rs();
+// state: p = how close the child and the present are. 0 apart, 1 together.
+let p=0,target=0,dragging=false,reach=0,touched=false,time=0;
+const track=$('track'),knob=$('knob'),fill=$('fill');
+function setFromX(x){const r=track.getBoundingClientRect();target=Math.max(0,Math.min(1,(x-r.left)/r.width));touched=true;$('hint').style.opacity=0}
+track.addEventListener('pointerdown',e=>{dragging=true;track.setPointerCapture(e.pointerId);setFromX(e.clientX)});
+track.addEventListener('pointermove',e=>{if(dragging)setFromX(e.clientX)});
+const up=()=>{dragging=false};
+track.addEventListener('pointerup',up);track.addEventListener('pointercancel',up);
+// dragging anywhere on the stage also works
+let sd=false;
+let sx=0,sy=0,pend=false;
+addEventListener('pointerdown',e=>{if(scrollY>8||e.target.closest('#track,#snd,#cue,#idx,#sheet'))return;pend=true;sx=e.clientX;sy=e.clientY});
+addEventListener('pointermove',e=>{if(pend&&!sd&&Math.abs(e.clientX-sx)>8&&Math.abs(e.clientX-sx)>Math.abs(e.clientY-sy)){sd=true;dragging=true}if(sd)setFromX(e.clientX)});
+const endS=()=>{pend=false;if(sd){sd=false;dragging=false}};addEventListener('pointerup',endS);addEventListener('pointercancel',endS);
+// verses: original lines, evening / parting imagery. layout as composition, not a block.
+const lines=[
+ {t:'مساءٌ',s:15,x:.5,y:.165,a:.0,b:.35,big:1},
+ {t:'والشمسُ تنزفُ في الغروبِ ذهبَها',s:5.4,x:.5,y:.265,a:.08,b:.45},
+ {t:'كأنّ الأفقَ جرحٌ لا يندمل',s:5,x:.5,y:.315,a:.2,b:.55},
+];
+const V=$('verses');const items=lines.map(L=>{
+ const d=document.createElement('div');d.className='v';
+ const fs=L.big?Math.min(W*L.s*.0085*1.0,W*.28):Math.min(W*L.s*.0075*.62+8,26);
+ d.style.fontSize=(L.big?Math.min(L.s*Math.min(W,520)/100*1.0+10,92):fs)+'px';
+ d.style.left=(L.x*100)+'%';d.style.top=(L.y*100)+'%';d.style.transform='translate(-50%,-50%)';
+ d.style.maxWidth='92vw';
+ L.t.split(' ').forEach((w,i,ar)=>{const s=document.createElement('span');s.textContent=w;s.style.marginInline='0 .28em';s.dataset.r=Math.random();d.appendChild(s)});
+ V.appendChild(d);return {d,L,sp:[...d.children]}});
+// tears
+const tears=[];function tear(x,y){tears.push({x,y,vy:.4+Math.random()*.6,l:1,w:1+Math.random()*1.5})}
+const stars=Array.from({length:90},()=>({x:Math.random(),y:Math.random()*.55,r:Math.random()*1.3+.3,t:Math.random()*6}));
+const motes=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),s:Math.random()*.3+.1,r:Math.random()*2+.5}));
+const mix=(a,b,t)=>a+(b-a)*t;const cl2=x=>Math.max(0,Math.min(1,x));
+const lerpC=(c1,c2,t)=>c1.map((v,i)=>Math.round(mix(v,c2[i],t)));
+function draw(){
+ const horizon=H*.66;
+ // sun height: together = sun high (the day returns). apart = sun gone under.
+ const sunY=mix(horizon+H*.08,horizon-H*.28,p);
+ const top=lerpC([6,9,24],[58,36,70],p),mid=lerpC([16,20,48],[160,76,78],p),low=lerpC([36,28,56],[255,160,100],p);
+ let g=cx.createLinearGradient(0,0,0,horizon);g.addColorStop(0,`rgb(${top})`);g.addColorStop(.6,`rgb(${mid})`);g.addColorStop(1,`rgb(${low})`);
+ cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ const sa=1-p*.9;
+ for(const s of stars){const a=sa*(.4+.6*Math.sin(time*1.2+s.t)*.5+.3);cx.fillStyle=`rgba(255,240,225,${Math.max(0,a)})`;cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,7);cx.fill()}
+ // sun
+ const sg=cx.createRadialGradient(W/2,sunY,0,W/2,sunY,W*.55);sg.addColorStop(0,`rgba(255,200,140,${.55*p+.05})`);sg.addColorStop(.25,`rgba(255,120,80,${.25*p})`);sg.addColorStop(1,'rgba(255,100,80,0)');
+ cx.fillStyle=sg;cx.fillRect(0,0,W,horizon);
+ cx.save();cx.beginPath();cx.rect(0,0,W,horizon);cx.clip();
+ cx.fillStyle=`rgba(255,${170+p*40},${120+p*40},${.25+.75*p})`;cx.beginPath();cx.arc(W/2,sunY,W*.11,0,7);cx.fill();cx.restore();
+ // clouds: shrouds
+ for(let i=0;i<4;i++){const y=H*(.17+i*.085),off=(time*(4+i*2)+i*160)%(W+500)-250;cx.fillStyle=`rgba(${20+p*120},${22+p*40},${40+p*30},${.35})`;cx.beginPath();cx.ellipse(off,y,190+i*40,10+i*3,0,0,7);cx.fill()}
+ // sea
+ let sg2=cx.createLinearGradient(0,horizon,0,H);sg2.addColorStop(0,`rgb(${lerpC([14,18,40],[110,60,70],p)})`);sg2.addColorStop(1,'#04060f');cx.fillStyle=sg2;cx.fillRect(0,horizon,W,H-horizon);
+ // sun path on sea
+ for(let i=0;i<26;i++){const y=horizon+i*(H-horizon)/26;const w=(30+i*9)*(.4+p);cx.fillStyle=`rgba(255,${170},${110},${(.05+.3*p)*(1-i/28)*(.6+.4*Math.sin(time*2+i))})`;cx.fillRect(W/2-w/2+Math.sin(time*1.4+i*.7)*8,y,w,2)}
+ // waves
+ cx.strokeStyle='rgba(200,190,220,.12)';cx.lineWidth=1;
+ for(let k=0;k<5;k++){cx.beginPath();for(let x=0;x<=W;x+=12){const y=horizon+14+k*18+Math.sin(x*.02+time*(1+k*.2)+k)*(2+k);x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke()}
+ // motes (time slipping away)
+ for(const m of motes){m.y-=m.s*.0006*(1+(1-p)*2);m.x+=Math.sin(time+m.r)*.0004;if(m.y<-.05){m.y=1.05;m.x=Math.random()}
+  cx.fillStyle=`rgba(255,200,160,${.15+.2*(1-p)})`;cx.beginPath();cx.arc(m.x*W,m.y*H,m.r,0,7);cx.fill()}
+}
+const child=$('child'),adult=$('adult'),end=$('end'),hint=$('hint');
+function place(){
+ const ar=adult.naturalWidth?adult.naturalWidth/adult.naturalHeight:.9,cr=child.naturalWidth?child.naturalWidth/child.naturalHeight:1.14;
+ const ah=adult.getBoundingClientRect().height||H*.48,aw=ah*ar;
+ const chh=child.getBoundingClientRect().height||H*.36,cw=chh*cr;
+ // apart: child far left, adult far right. together: both at the centre.
+ const sepC=W*.5-cw*.5,sepA=W*.5-aw*.5;
+ const e=p*p*(3-2*p);
+ const cl=(x)=>Math.max(0,Math.min(1,x));
+ const cxp=mix(-cw*.3,-cw*.5,e),axp=mix(W-aw*.65,W*.5-aw*.5,Math.pow(e,.8));
+ const sw=Math.sin(time*1.1)*4*(1-e);
+ child.style.transform=`translate(${cxp}px,${sw}px)`;
+ adult.style.transform=`translate(${axp}px,${-sw*.6}px)`;
+ // child: stays on his side, fades out as the present comes forward
+ const co=e<.3?mix(.55,.85,e/.3):mix(.85,0,cl((e-.3)/.5));
+ child.style.opacity=co;
+ child.style.filter=`grayscale(${1-e*.6}) sepia(${e*.3}) blur(${(1-e)*1.5+e*2}px) brightness(${.7+.3*e})`;
+ // adult: solid and clear at the end, one clean figure
+ adult.style.opacity=e<.4?mix(.6,.75,e/.4):mix(.75,1,cl((e-.4)/.45));
+ adult.style.filter=`grayscale(${Math.max(0,1-e*1.4)}) blur(${(1-e)*1.2}px) brightness(${.6+.5*e})`;
+ adult.style.mixBlendMode='normal';child.style.zIndex=1;adult.style.zIndex=2;
+ return {cxp,cw,axp,aw}
+}
+let eyeT=0;
+function frame(t){
+ time=t/1000;
+ const lerpSpeed=dragging?0.14:0.014; // release: slow slip back, the moment cannot be held
+ if(!dragging&&!window.__freeze)target=Math.max(0,target-0.0016);
+ p+=(target-p)*lerpSpeed;
+ const q=place();
+ // tears from child's eyes while apart; fewer as they meet
+ eyeT+=1;if(eyeT>(8+p*70)&&p<.85){eyeT=0;const r=child.getBoundingClientRect();tear(r.left+r.width*(Math.random()<.5?.6:.83),r.top+r.height*.4)}
+ draw();
+ // verses
+ const f=cl2((p-.82)/.1);
+ for(const it of items){
+  const {a,b}=it.L;const vis=p>=a?Math.min(1,(p-a)/.12):0;const gone=p>b?Math.min(1,(p-b)/.1):0;
+  const k=Math.max(0,vis*(1-gone*(it.L.big?.0:.0)));
+  it.d.style.opacity=k*(it.L.big?.55:.92)*(1-f);
+  it.d.style.filter=`blur(${(1-vis)*10}px)`;
+  it.sp.forEach((s,i)=>{const r=+s.dataset.r;const fall=Math.max(0,(a+.06-p)*(1/.12));// melts downward when p drops below its start
+   s.style.transform=`translateY(${(1-vis)*(30+r*60)+Math.sin(time*1.2+i*.7)*1.5}px)`;s.style.opacity=Math.max(0,Math.min(1,vis*1.4-r*.3))});
+ }
+ // finale
+  end.style.opacity=cl2((p-.93)/.05);end.innerHTML='كبرنا…<br>وبقي المساءُ<br>يتذكّر صغيرًا ضحك مرّةً هنا';
+ requestAnimationFrame(frame);
+ if(p>.03)hint.style.opacity=0;knob.style.left=(p*100)+'%';fill.style.width=(p*100)+'%';
+}
+const hm=location.hash.match(/p=([\d.]+)/);if(hm){p=target=+hm[1];window.__freeze=1}
+child.onload=adult.onload=()=>{};
+requestAnimationFrame(frame);
+// song: never forced
+const au=$('song'),sb=$('snd');
+sb.addEventListener('click',()=>{if(au.paused){au.volume=.8;au.play().then(()=>{sb.textContent='🔊 إيقاف';sb.classList.add('on')}).catch(()=>{})}else{au.pause();sb.textContent='🔈 شغّل الأغنية';sb.classList.remove('on')}});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+})();
+</script>
+<script src="/08/story.js"></script>
+
+</body>
+</html>

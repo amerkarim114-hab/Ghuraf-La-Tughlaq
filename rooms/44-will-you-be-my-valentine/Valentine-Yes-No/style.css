@@ -1,0 +1,16 @@
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0}
+body{background:#f7d5da;font-family:Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.brand{position:fixed;top:16px;left:20px;font-weight:700;letter-spacing:.12em;font-size:14px;color:#8d1c2b}
+main{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+h1{color:#b3202f;font-size:clamp(22px,4vw,38px);margin:0 0 18px}
+.row{display:flex;align-items:center;gap:10px;max-width:100%}
+button{border:0;color:#fff;cursor:pointer;font-family:inherit}
+.yes-button{background:#3ca83c;font-size:18px;padding:.4em .8em;border-radius:4px;transition:font-size .25s}
+.no-button{background:#d9253b;font-size:15px;padding:.5em .9em;border-radius:4px;transition:transform .15s}
+.pet{transition:transform .3s,filter .3s;margin-top:20px;animation:bob 1.6s ease-in-out infinite}.pet.big{font-size:130px}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+#hearts span{position:fixed;bottom:-30px;font-size:28px;animation:up 3.5s linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+#again{margin-top:16px;background:#b3202f;padding:.6em 1.1em;border-radius:20px}
+.credit{position:fixed;bottom:10px;width:100%;text-align:center;font-size:12px;color:#a96a73;margin:0}
+.pet.sad{filter:saturate(.5) brightness(.9)}

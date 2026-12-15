@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>For Mariam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Caveat:wght@700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"><style>:root{--p1:#ffe3ec;--p2:#ffc2d6;--p3:#ff8fb3;--p4:#e8508a;--ink:#5a1f3a;--cream:#fffaf6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{font-family:Cairo,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#ffeef4,#ffd3e2 50%,#ffe6ee);overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 26px;position:relative;scroll-snap-align:start}
+.en{font-family:"Playfair Display",serif;font-weight:700}
+.ar{font-family:Cairo,sans-serif;font-weight:800;direction:rtl}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--p4)}
+h1{font-size:clamp(40px,11vw,64px);line-height:1.1;color:var(--p4)}
+h2{font-size:clamp(32px,9vw,52px);line-height:1.15;color:var(--p4)}
+.ar.big{font-size:clamp(30px,8.5vw,46px);margin-top:14px;line-height:1.5}
+.sub{margin-top:14px;font-size:20px;line-height:1.7;opacity:.85;max-width:34ch}
+.sub.ar{font-weight:600;font-size:20px}
+.tag{font-size:30px;margin-bottom:10px}
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 35%,#fff3f7,#ffbcd2 70%,#ff9fbf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity 1s,visibility 1s;text-align:center;padding:30px}
+#gate.open{opacity:0;visibility:hidden}
+#gate .heart{font-size:96px;animation:beat 1.4s infinite;filter:drop-shadow(0 8px 14px #e8508a66)}
+#gate h1{font-size:46px}
+#gate button{margin-top:18px;border:0;border-radius:40px;padding:16px 34px;font:700 20px Cairo;color:#fff;background:linear-gradient(135deg,#ff7aa5,#e8508a);box-shadow:0 10px 24px #e8508a66;cursor:pointer}
+#gate small{opacity:.7;font-size:15px}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+/* hearts */
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#hearts i{position:absolute;bottom:-40px;font-style:normal;color:#ff8fb3;opacity:.55;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+section>*{position:relative;z-index:2}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s,transform 1s}
+.in .reveal,.noanim .reveal{opacity:1;transform:none}
+.reveal:nth-child(2){transition-delay:.15s}.reveal:nth-child(3){transition-delay:.3s}.reveal:nth-child(4){transition-delay:.45s}
+/* polaroid */
+.pol{background:#fff;padding:14px 14px 18px;box-shadow:0 18px 40px #b3406a44;width:min(62vw,290px);transform:rotate(-3deg);position:relative;margin:10px 0}
+.pol img{width:100%;aspect-ratio:606/1080;object-fit:cover;display:block;background:#f3c;}
+.pol .cap{font-family:Caveat;font-size:32px;color:#c23a74;margin-top:10px}
+.pol:before,.pol:after{content:"";position:absolute;width:86px;height:28px;background:#ffd6e4cc;border:1px solid #fff9;top:-12px;box-shadow:0 2px 6px #0002}
+.pol:before{left:-26px;transform:rotate(-38deg)}.pol:after{right:-26px;transform:rotate(38deg)}
+.pol.r{transform:rotate(3deg)}
+.big-num{font-size:clamp(64px,22vw,110px);color:var(--p3)}
+/* gang / vs */
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px;max-width:420px}
+.chip{background:#fff;border-radius:30px;padding:10px 20px;font-weight:700;box-shadow:0 6px 16px #e8508a2a;color:var(--p4);font-size:19px}
+.vs{display:flex;align-items:center;gap:14px;margin-top:24px}
+.card{background:#fff;border-radius:22px;padding:22px 18px;width:140px;box-shadow:0 10px 26px #e8508a33}
+.card b{display:block;font-size:44px}.card span{font-size:17px;font-weight:700}
+.vsb{font-family:"Playfair Display";font-size:34px;color:var(--p4)}
+.quote{background:var(--cream);border-radius:26px;padding:28px 24px;max-width:420px;box-shadow:0 14px 34px #e8508a2e;border:2px dashed var(--p3);margin-top:8px}
+.quote p{font-size:23px;line-height:1.6}
+.sig{font-size:44px;margin-top:20px}
+#toggle{position:fixed;top:14px;right:14px;z-index:20;border:0;background:#fff;border-radius:30px;padding:8px 14px;font:700 14px Cairo;color:var(--p4);box-shadow:0 4px 12px #0002;display:none}
+.divider{font-size:26px;letter-spacing:10px;color:var(--p3);margin:14px 0}
+
+.vwrap{position:relative;width:min(68vw,300px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px #b3406a55;background:#000;margin:18px 0;border:6px solid #fff}
+.vwrap video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ff8fb333,#e8508a55);border:0;cursor:pointer;transition:opacity .4s}
+.vplay span{width:84px;height:84px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px #e8508a88;animation:beat 1.6s infinite}
+.vplay svg{width:36px;height:36px;margin-left:6px}
+.vwrap.playing .vplay{opacity:0;pointer-events:none}
+.msgcard{background:#fffaf6;border:2px solid var(--p3);border-radius:28px;padding:30px 22px;max-width:460px;box-shadow:0 16px 40px #e8508a33;margin-top:14px}
+.msgcard p{direction:rtl;text-align:center;font-family:Cairo,sans-serif;font-weight:700;font-size:clamp(21px,5.6vw,26px);line-height:2;color:var(--ink)}
+
+#s10{overflow:hidden;background:radial-gradient(circle at 50% 45%,#fff4f8,#ffd3e2 70%)}
+#s10 .msgcard{position:relative;z-index:3;animation:glow 3.2s ease-in-out infinite;overflow:hidden}
+#s10 .msgcard:before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent,#ffffffcc,transparent 30%);animation:spin 7s linear infinite;opacity:.55;pointer-events:none}
+#s10 .msgcard p{position:relative}
+@keyframes glow{0%,100%{box-shadow:0 16px 40px #e8508a33,0 0 0 #ff8fb300}50%{box-shadow:0 18px 50px #e8508a55,0 0 46px #ff8fb3aa}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.msgcard .w{display:inline-block;opacity:0;transform:translateY(14px) scale(.94);filter:blur(5px)}
+#s10.in .msgcard .w,.noanim .msgcard .w{animation:wordin .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.17s + .7s)}
+.noanim .msgcard .w{animation:none;opacity:1;transform:none;filter:none}
+@keyframes wordin{to{opacity:1;transform:none;filter:none}}
+#s10 .from{opacity:0;transition:opacity 1s}
+#s10.in .from{opacity:1}
+.fh{position:absolute;bottom:-40px;z-index:2;opacity:0;color:#ff7aa5;animation:none}
+#s10.in .fh{animation:fhrise linear infinite}
+@keyframes fhrise{0%{opacity:0;transform:translateY(0) scale(.7)}15%{opacity:.8}100%{opacity:0;transform:translateY(-112vh) rotate(20deg) scale(1.2)}}
+.sp{position:absolute;z-index:2;width:10px;height:10px;background:#ffd36e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0}
+#s10.in .sp{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.5) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){.msgcard .w{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}#s10 .msgcard,#s10 .msgcard:before{animation:none}.fh,.sp{display:none}}
+</style></head>
+<body class="locked">
+<div id="gate">
+ <div class="heart"><svg viewBox="0 0 24 24" width="96" height="96" fill="#e8508a" style="vertical-align:-.12em"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.7 1.1 5.4 3 1.7-1.9 3.4-3 5.4-3 3.6 0 5.7 3.700 4.2 7.2C19.500 16.400 12 21 12 21z"/></svg></div>
+ <h1 class="en">For Mariam</h1>
+ <div class="ar big" style="margin:0">لـ مريم</div>
+ <small class="en">a little something from your brother</small>
+ <small class="ar">حاجة صغيرة من أخوكي</small>
+ <button id="open">Open · افتحي ♡</button>
+</div>
+<div id="hearts"></div>
+
+<section id="s1">
+ <div class="hand tag reveal">Mariam's birthday · 29 June ♡</div>
+ <h1 class="en reveal">Happy birthday,<br>Mariomty!</h1>
+ <div class="ar big reveal">كل سنة وإنتِ طيبة يا ماريومتي!</div>
+ <p class="sub en reveal">Today the whole website is yours. Scroll slowly, it's all for you.</p>
+ <p class="sub ar reveal">٢٩ يونيو. الموقع كله النهارده بتاعك. انزلي براحة، كله ليكي.</p>
+</section>
+
+<section id="s2">
+ <div class="hand big-num reveal">me &amp; you</div>
+ <h2 class="en reveal">forever</h2>
+ <div class="ar big reveal">أنا وإنتِ… للأبد</div>
+ <p class="sub en reveal">Fights, jokes, silly voices. I wouldn't trade a single one.</p>
+ <p class="sub ar reveal">خناقات وهزار وأصوات غريبة. ومش هبدّل ولا واحدة منهم.</p>
+</section>
+
+<section id="s3">
+ <div class="hand tag reveal">♡ ♡ ♡</div>
+ <h2 class="en reveal">my person</h2>
+ <div class="ar big reveal">شخصي المفضل</div>
+ <p class="sub en reveal">The one I call first, the one who always knows.</p>
+ <p class="sub ar reveal">أول واحدة بكلمها، واللي دايمًا فاهماني.</p>
+</section>
+
+<section id="s4">
+ <h2 class="en reveal" style="font-size:30px;margin-bottom:34px">this face = you</h2>
+ <div class="pol reveal"><img src="/05/for-mariam-m4t8w3/5-mariam.jpg" alt="Mariam"><div class="cap">the birthday girl ♡</div></div>
+ <div class="ar big reveal" style="font-size:28px">الوش ده = إنتِ</div>
+</section>
+
+<section id="s5">
+ <h2 class="en reveal">the whole gang</h2>
+ <div class="ar big reveal">الشلة كلها</div>
+ <div class="chips reveal">
+  <span class="chip">Mariam ♛</span><span class="chip">Amer ♥</span><span class="chip">Mom ♥</span><span class="chip">the whole gang ✦</span>
+ </div>
+ <p class="sub en reveal">Loud, loving, and never boring.</p>
+ <p class="sub ar reveal">صوتنا عالي، وقلوبنا كبيرة، ومفيش يوم ممل.</p>
+</section>
+
+<section id="s6">
+ <h2 class="en reveal">Boss Baby <span class="hand" style="font-size:.9em">vs</span> me</h2>
+ <div class="ar big reveal">بوس بيبي ضد أنا</div>
+ <div class="vs reveal">
+  <div class="card"><b>♚</b><span class="en">Boss Baby</span><br><span class="ar" style="font-size:15px">الزعيم الصغير</span></div>
+  <div class="vsb">VS</div>
+  <div class="card"><b>♥</b><span class="en">King of romance</span><br><span class="ar" style="font-size:15px">كينج رومانسي</span></div>
+ </div>
+ <p class="sub en reveal">Round one: you win. Round two: you win. Fine, you always win.</p>
+ <p class="sub ar reveal">الجولة الأولى: كسبتي. التانية: كسبتي. خلاص، إنتِ دايمًا بتكسبي.</p>
+</section>
+
+<section id="s7">
+ <div class="hand tag reveal">a small confession</div>
+ <div class="quote reveal">
+  <p class="en">You always solve my problems, and then embarrass me in front of Mom.</p>
+  <p class="ar" style="margin-top:14px;font-weight:700">دايمًا بتحلي مشاكلي، وبعدين بتفضحيني قدام ماما.</p>
+ </div>
+ <p class="sub en reveal">Worth it. Every time.</p>
+ <p class="sub ar reveal">يستاهل. كل مرة.</p>
+</section>
+
+<section id="s8">
+ <div class="divider reveal">♡ ♡ ♡</div>
+ <h2 class="en reveal">Wishing you a happy year and a happy mind</h2>
+ <div class="ar big reveal">أتمنالك سنة سعيدة وبال مرتاح</div>
+ <div class="hand sig reveal">— Amer, your king of romance</div>
+ <div class="ar reveal" style="margin-top:6px;font-size:22px;color:var(--p4)">عمور، كينج رومانسي بتاعك ♡</div>
+ <p class="sub en reveal">Happy birthday, Mariomty. ✿</p>
+</section>
+
+<section id="s9">
+ <div class="hand tag reveal">a little movie for you</div>
+ <h2 class="en reveal">Mariomty, the movie</h2>
+ <div class="ar big reveal" style="font-size:30px">فيلم ماريومتي</div>
+ <div class="vwrap reveal" id="vwrap"><video id="bv" playsinline preload="none" poster="/05/for-mariam-m4t8w3/10-poster.jpg" src="/05/for-mariam-m4t8w3/2-mariam-site-d10.mp4"></video><button class="vplay" id="vbtn" aria-label="Play with sound"><span><svg viewBox="0 0 24 24" fill="#e8508a"><path d="M6 4l14 8-14 8z"/></svg></span></button></div>
+ <p class="sub en reveal">Tap play. Sound on.</p>
+ <p class="sub ar reveal">اضغطي تشغيل. والصوت شغال.</p>
+</section>
+
+<section id="s10">
+ <div class="hand tag reveal">from Amer ♡</div>
+ <div class="msgcard reveal"><p>كل سنة وانتي طيبة يا بنتي وحبيبتي ومرااااتي مستقبلا 😂 ماريوووو مريووومتي ربنا يحميكي ويخليكي ليا طول العمر وتفضلي عاملالي مشاكل مع ماما يا بتاعه المشاكل يمقلب بس بجد ربنا يخليكي لياااا ونفضل مع بعض بحب هزارنا مع بعض توأمي من يوم ولاتك بحبك اويييي 🥹♥️♥️♥️🫂</p></div>
+</section>
+
+
+<script>(function(){var w=document.getElementById('vwrap'),v=document.getElementById('bv'),b=document.getElementById('vbtn');
+b.addEventListener('click',function(){v.muted=false;v.controls=true;var p=v.play();w.classList.add('playing');if(p&&p.catch)p.catch(function(){w.classList.remove('playing')})});
+v.addEventListener('ended',function(){w.classList.remove('playing')});
+document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause()})})();</script>
+<script>const q=new URLSearchParams(location.search);
+const shot=q.get('shot');
+const hc=document.getElementById('hearts');
+['💗','🌸','💖','✨','🎀'].forEach(()=>{});
+for(let i=0;i<16;i++){const e=document.createElement('i');e.textContent=['♥','✿','♡','✦','❀'][i%5];
+ e.style.left=(Math.random()*96)+'vw';e.style.fontSize=(16+Math.random()*22)+'px';
+ e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*14)+'s';hc.appendChild(e)}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.35});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+function enter(){document.getElementById('gate').classList.add('open');document.body.classList.remove('locked')}
+document.getElementById('open').onclick=enter;
+if(shot){document.body.classList.add('noanim');
+ const g=document.getElementById('gate');
+ if(shot==='0'){document.querySelectorAll('section').forEach(s=>s.style.display='none')}
+ else{g.style.display='none';document.body.classList.remove('locked');document.documentElement.style.scrollSnapType='none';
+  document.querySelectorAll('section').forEach(s=>{if(s.id!=='s'+shot)s.style.display='none'})}}
+</script>
+
+<script>(function(){var s=document.getElementById('s10');if(!s)return;var p=s.querySelector('.msgcard p');var t=p.textContent;var parts=t.split(/(\s+)/),i=0;p.textContent='';
+parts.forEach(function(x){if(/^\s+$/.test(x)||x===''){p.appendChild(document.createTextNode(x))}else{var e=document.createElement('span');e.className='w';e.style.setProperty('--i',i++);e.textContent=x;p.appendChild(e)}});
+var hs=['\u2665','\u2661','\u273F','\u2665'];for(var k=0;k<14;k++){var h=document.createElement('i');h.className='fh';h.textContent=hs[k%4];h.style.left=(4+Math.random()*92)+'%';h.style.fontSize=(18+Math.random()*24)+'px';h.style.fontStyle='normal';h.style.animationDuration=(6+Math.random()*6)+'s';h.style.animationDelay=(Math.random()*6)+'s';s.appendChild(h)}
+for(var k=0;k<10;k++){var d=document.createElement('i');d.className='sp';d.style.left=(5+Math.random()*90)+'%';d.style.top=(8+Math.random()*84)+'%';d.style.animationDelay=(Math.random()*2.4)+'s';s.appendChild(d)}
+var f=s.querySelector('.tag');if(f)f.classList.add('from')})();</script>
+</body></html>

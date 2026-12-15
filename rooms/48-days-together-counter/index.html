@@ -1,0 +1,323 @@
+<!doctype html><html lang=ar dir=rtl><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Days Together Counter | Amer Karim</title><meta name=description content="كل يوم قضيتوه سوا نجمة في سماء. اسحب التاريخ والمس النجوم."><meta name=theme-color content="#0f1a33"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><style>:root{--ln:rgba(255,255,255,.1);--hdr:rgba(15,26,51,.88);--bg:#0f1a33;--bg2:#14213d;--card:#1b2b4d;--tx:#f4f1ea;--mut:#b7bfd2;--gold:#fca311;--rose:#e5677e;--r:18px}
+[data-theme=light]{--ln:rgba(20,33,61,.14);--hdr:rgba(246,243,236,.9);--bg:#f6f3ec;--bg2:#ece5d6;--card:#fff;--tx:#14213d;--mut:#4a5470;--gold:#a85a00;--rose:#b8324f}
+[data-theme=light] .btn.pri{color:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.9;font-size:17px;direction:rtl;height:auto;overflow:auto}
+a{color:var(--gold);text-decoration:none}
+.en{font-family:Georgia,'Times New Roman',serif;direction:ltr;unicode-bidi:isolate}
+canvas#c{position:fixed;inset:0;z-index:0;opacity:.28;pointer-events:none}
+.top,.hero,.sec,footer{position:relative;z-index:2}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--hdr);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);font-family:Georgia,serif;font-weight:700;font-size:19px;direction:ltr;letter-spacing:2px}
+.logo{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--bg2);color:var(--gold);font-size:15px;border:1px solid var(--gold);letter-spacing:0}
+nav{display:flex;gap:6px;align-items:center}nav a{color:var(--mut);padding:6px 12px;border-radius:999px;font-weight:500}nav a:hover{color:var(--tx);background:var(--ln)}
+.tg{background:none;border:1px solid var(--ln);color:var(--tx);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit}
+.burger{display:none;background:none;border:0;padding:8px;cursor:pointer}.burger i{display:block;width:24px;height:2px;background:var(--tx);margin:5px 0}
+.hero{text-align:center;padding:84px 20px 56px;overflow:hidden;background:linear-gradient(180deg,rgba(20,33,61,.5),rgba(15,26,51,.78))}
+[data-theme=light] .hero{background:linear-gradient(180deg,rgba(236,229,214,.9),rgba(246,243,236,.92))}
+.glow{position:absolute;inset:-40% 20% auto;height:420px;background:radial-gradient(circle,rgba(252,163,17,.22),transparent 65%);pointer-events:none}
+.hello{color:var(--gold);letter-spacing:.5px;margin:0 0 8px;position:relative}
+h1{margin:0;position:relative}h1 .en{display:block;font-size:clamp(40px,9vw,88px);line-height:1.1;font-weight:700}
+h1 small{display:block;font-family:'Amiri',serif;font-size:clamp(26px,5vw,40px);color:var(--gold);font-weight:400;margin-top:6px}
+.lead{max-width:640px;margin:22px auto;color:var(--mut);font-size:19px;position:relative}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);background:none;font:inherit;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--gold);color:#1a1200}.btn:hover{filter:brightness(1.1)}
+.stats{list-style:none;display:flex;justify-content:center;gap:clamp(18px,6vw,60px);padding:0;margin:44px 0 0;flex-wrap:wrap;position:relative}
+.stats b{display:block;font-size:34px;color:var(--tx);line-height:1.2}.stats span{color:var(--mut);font-size:15px}
+.sec{padding:64px 20px;background:var(--bg)}.alt{background:var(--bg2)}.sec>.rv{max-width:1060px;margin-inline:auto}
+.sec>*{}
+h2{font-size:clamp(28px,5vw,40px);margin:0 0 6px;line-height:1.4}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--gold);margin-top:6px}
+h3{color:var(--gold);font-size:21px;margin:22px 0 6px}
+.sub{color:var(--mut);margin:14px 0 26px}.sec p,.sec li{color:var(--mut)}.sec p b,.sec li b{color:var(--tx)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0}.cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:22px 0}
+.card{background:var(--card);border-radius:var(--r);padding:24px;border:1px solid var(--ln);transition:.15s}.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card h4{margin:0 0 6px;color:var(--gold);font-size:21px}.card p{margin:0}
+.card .n{font-size:44px;font-weight:800;color:rgba(252,163,17,.18);float:left;line-height:1}
+.tbl{overflow:auto;border-radius:var(--r);border:1px solid var(--ln);background:var(--card);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}th{color:var(--gold);text-align:right;padding:12px 16px;border-bottom:1px solid var(--ln);font-weight:700}td{padding:10px 16px;border-bottom:1px solid var(--ln);color:var(--tx)}tr:last-child td{border-bottom:0}
+.chips{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:10px}.chips li{background:var(--card);border:1px solid var(--ln);padding:8px 18px;border-radius:999px;color:var(--tx)}
+blockquote{margin:22px 0;padding:24px;border-right:4px solid var(--gold);background:var(--card);border-radius:var(--r);font-family:'Amiri',serif;font-size:26px;color:var(--tx)}
+details{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700;color:var(--tx)}details p{margin:8px 0 0}
+.lab{background:var(--card);border:1px solid rgba(252,163,17,.35);border-radius:var(--r);padding:26px;max-width:720px;margin:20px auto 0;direction:ltr;text-align:left}
+.lab #hint{color:var(--mut);margin-bottom:10px;font-size:15px}
+.lab input{width:100%;padding:14px 18px;border-radius:14px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;margin:6px 0}
+.lab input:focus{outline:2px solid var(--gold)}
+.lab #out{margin-top:14px;padding:16px;border-radius:14px;background:var(--bg2);border:1px solid var(--ln);color:var(--gold);font-family:'Courier New',monospace;font-size:16px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+pre.code{direction:ltr;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:var(--r);padding:18px;overflow:auto;font-size:13px;line-height:1.6;max-height:420px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;direction:ltr}.tab{padding:7px 18px;border-radius:999px;border:1px solid var(--ln);background:none;color:var(--tx);font:inherit;cursor:pointer}.tab.on{background:var(--gold);color:#1a1200;border-color:var(--gold);font-weight:700}.pane{display:none}.pane.on{display:block}.fn{direction:ltr;text-align:left;color:var(--gold);margin:0 0 6px;font-size:14px}
+.lab2{position:relative;z-index:2;height:80vh;pointer-events:none;padding:30px 20px;text-align:center}.lab2 h2,.lab2 p{display:inline-block;background:rgba(15,26,51,.85);padding:6px 16px;border-radius:12px;margin:4px}.lab2 h2::after{display:none}.expl canvas#c{opacity:1;pointer-events:auto}#hud{position:fixed;left:12px;bottom:12px;z-index:6;direction:ltr;text-align:left;background:rgba(15,26,51,.85);padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.5;color:var(--tx)}
+footer{text-align:center;padding:34px 16px 44px;color:var(--mut);border-top:1px solid var(--ln);background:var(--bg)}footer b{letter-spacing:3px;color:var(--tx);font-family:Georgia,serif}
+.rv{transform:none}
+@media(max-width:760px){.burger{display:block}nav{display:none;position:absolute;top:100%;right:0;left:0;flex-direction:column;background:var(--bg2);padding:10px 14px 16px;border-bottom:1px solid var(--ln);align-items:stretch}nav.open{display:flex}.cards3,.cards2{grid-template-columns:1fr}.hero{padding-top:56px}.sec{padding:46px 16px}}
+
+.stage{position:relative;z-index:2;padding:34px 12px 18px;text-align:center;background:linear-gradient(180deg,rgba(20,33,61,.9),rgba(15,26,51,.5))}
+.stage h1{font-size:clamp(26px,5vw,44px)}.stage h1 .en{font-size:clamp(30px,6vw,60px)}
+.wheels{display:flex;gap:10px;justify-content:center;margin:18px auto 6px;direction:ltr}
+.wh{width:92px;position:relative}.wh label{display:block;font-size:13px;color:var(--mut)}
+.wl{height:132px;overflow-y:scroll;scroll-snap-type:y mandatory;border-radius:16px;background:var(--card);border:1px solid var(--ln);scrollbar-width:none;padding:44px 0;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.wl::-webkit-scrollbar{display:none}.wl div{height:44px;line-height:44px;scroll-snap-align:center;font-size:20px;font-weight:700;color:var(--mut);cursor:pointer}
+.wl div.sel{color:var(--gold);font-size:24px}.wh:after{content:"";position:absolute;left:6px;right:6px;top:calc(50% + 8px);height:44px;transform:translateY(-22px);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);pointer-events:none;opacity:.6}
+.count{font-size:clamp(54px,14vw,128px);font-weight:800;line-height:1.05;color:var(--tx);margin:6px 0 0}.count small{display:block;font-size:22px;color:var(--gold);font-weight:500}
+.sky{position:relative;max-width:900px;margin:8px auto 0}.sky canvas{width:100%;height:min(68vw,560px);display:block;border-radius:22px;background:radial-gradient(circle at 50% 50%,#1a2a52,#0b1228);border:1px solid var(--ln);touch-action:none;cursor:crosshair}
+.tip{position:absolute;pointer-events:none;background:rgba(15,26,51,.92);border:1px solid var(--gold);border-radius:12px;padding:6px 12px;font-size:15px;transform:translate(-50%,-130%);white-space:nowrap;opacity:0;transition:opacity .15s}
+.hintline{color:var(--mut);font-size:15px;margin:10px 0 0}.chips2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}.chips2 button{padding:8px 18px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold);font:inherit;cursor:pointer}
+details.cd{max-width:1060px;margin:0 auto}
+</style><script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script></head><body><header class=top><a class=brand href="#"><span class=logo>AK</span>AMER KARIM</a><nav><a href="#milestones">المحطات</a><a href="#about">عن المشروع</a><a href="#code">الكود</a><button class=tg onclick="var h=document.documentElement,t=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}">&#9788;</button></nav></header><section class=stage><p class=hello style="color:var(--gold);margin:0">سماء أيامنا</p><h1><span class=en>Days Together</span></h1><p class=hintline>لف العجلات واختار تاريخ البداية، وكل يوم هيظهر نجمة</p><div class=wheels><div class=wh><label>سنة</label><div class=wl id=wy></div></div><div class=wh><label>شهر</label><div class=wl id=wm></div></div><div class=wh><label>يوم</label><div class=wl id=wd></div></div></div><div class=count><span id=cnt>0</span><small id=sub>يوم سوا</small></div><div class=sky><canvas id=sky></canvas><div class=tip id=tip></div></div><p class=hintline id=hl>المس أي نجمة أو اسحب صباعك عليها وشوف تاريخ اليوم ده</p><div class=chips2><button data-d="2023-02-14">اليوم الأول: 14 فبراير 2023</button><button data-d="2020-06-01">يونيو 2020</button><button data-d="2025-08-09">أغسطس 2025</button><button data-d="2019-12-24">ديسمبر 2019</button></div></section><section class="sec alt" id=milestones><div class=rv><h2>المحطات الجاية</h2><p class=sub>الأرقام الحلوة اللي تستاهل الاحتفال. بتتحسب من تاريخك.</p><div class=cards3 id=ms></div></div></section><section class=sec id=about><div class=rv><h2>إزاي بيحسب؟</h2><p class=sub>كل تاريخ بيتحوّل لرقم يوم من 1970 بخوارزمية days-from-civil، فالفرق بين تاريخين هو عدد الأيام بالظبط حتى مع السنين الكبيسة. النجوم بتترتب بالزاوية الذهبية 137.5° زي بذور عباد الشمس.</p></div></section><section class="sec alt" id=code><div class=rv><details class=cd><summary>الكود (بخمس لغات)</summary><p class=sub>نفس الخوارزمية في Python وJavaScript وC++ وGo وJava، وبيتأكدوا إن الناتج متطابق بـ <code>bash code/run_all.sh</code>.</p><div class=tabs><button class="tab on" data-i=0>Python</button><button class="tab" data-i=1>JavaScript</button><button class="tab" data-i=2>C++</button><button class="tab" data-i=3>Go</button><button class="tab" data-i=4>Java</button></div><div class="pane on" data-i=0><pre class=code># Days Together Counter. Author: Amer Karim
+def dfc(y: int, m: int, d: int) -&gt; int:
+    if m &lt;= 2:
+        y = y - 1
+    era = y // 400
+    yoe = y - era * 400
+    mp = 9
+    if m &gt; 2:
+        mp = m - 3
+    else:
+        mp = m + 9
+    doy = (153 * mp + 2) // 5 + d - 1
+    doe = yoe * 365 + yoe // 4 - yoe // 100 + doy
+    return era * 146097 + doe - 719468
+
+def next_milestone(days: int) -&gt; int:
+    a = (days // 100 + 1) * 100
+    b = (days // 365 + 1) * 365
+    if a &lt; b:
+        return a
+    return b
+
+def main():
+    s = dfc(2023, 2, 14)
+    e = dfc(2026, 12, 1)
+    n = e - s
+    print(&quot;days together: &quot; + str(n))
+    print(&quot;next milestone: day &quot; + str(next_milestone(n)))
+    print(&quot;days to go: &quot; + str(next_milestone(n) - n))
+
+main()
+</pre></div><div class="pane" data-i=1><pre class=code>// Days Together Counter. Author: Amer Karim
+function dfc(y, m, d) {
+  if ((m &lt;= 2)) {
+    y = (y - 1);
+  }
+  let era = Math.floor(y/400);
+  let yoe = (y - (era * 400));
+  let mp = 9;
+  if ((m &gt; 2)) {
+    mp = (m - 3);
+  } else {
+    mp = (m + 9);
+  }
+  let doy = ((Math.floor(((153 * mp) + 2)/5) + d) - 1);
+  let doe = ((((yoe * 365) + Math.floor(yoe/4)) - Math.floor(yoe/100)) + doy);
+  return (((era * 146097) + doe) - 719468);
+}
+function next_milestone(days) {
+  let a = ((Math.floor(days/100) + 1) * 100);
+  let b = ((Math.floor(days/365) + 1) * 365);
+  if ((a &lt; b)) {
+    return a;
+  }
+  return b;
+}
+function main() {
+  let s = dfc(2023, 2, 14);
+  let e = dfc(2026, 12, 1);
+  let n = (e - s);
+  console.log((&quot;days together: &quot; + String(n)));
+  console.log((&quot;next milestone: day &quot; + String(next_milestone(n))));
+  console.log((&quot;days to go: &quot; + String((next_milestone(n) - n))));
+}
+main();
+</pre></div><div class="pane" data-i=2><pre class=code>// Days Together Counter. Author: Amer Karim
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+long long dfc(long long y, long long m, long long d) {
+  if ((m &lt;= 2)) {
+    y = (y - 1);
+  }
+  long long era = (y/400);
+  long long yoe = (y - (era * 400));
+  long long mp = 9;
+  if ((m &gt; 2)) {
+    mp = (m - 3);
+  } else {
+    mp = (m + 9);
+  }
+  long long doy = (((((153 * mp) + 2)/5) + d) - 1);
+  long long doe = ((((yoe * 365) + (yoe/4)) - (yoe/100)) + doy);
+  return (((era * 146097) + doe) - 719468);
+}
+long long next_milestone(long long days) {
+  long long a = (((days/100) + 1) * 100);
+  long long b = (((days/365) + 1) * 365);
+  if ((a &lt; b)) {
+    return a;
+  }
+  return b;
+}
+int main() {
+  long long s = dfc(2023, 2, 14);
+  long long e = dfc(2026, 12, 1);
+  long long n = (e - s);
+  std::cout &lt;&lt; (&quot;days together: &quot; + std::to_string(n)) &lt;&lt; &quot;\n&quot;;
+  std::cout &lt;&lt; (&quot;next milestone: day &quot; + std::to_string(next_milestone(n))) &lt;&lt; &quot;\n&quot;;
+  std::cout &lt;&lt; (&quot;days to go: &quot; + std::to_string((next_milestone(n) - n))) &lt;&lt; &quot;\n&quot;;
+  return 0;
+}
+</pre></div><div class="pane" data-i=3><pre class=code>// Days Together Counter. Author: Amer Karim
+package main
+
+import (
+	&quot;fmt&quot;
+	&quot;strconv&quot;
+)
+
+func fill(a []int, v int) []int {
+	for i := range a {
+		a[i] = v
+	}
+	return a
+}
+
+func dfc(y int, m int, d int) int {
+  if (m &lt;= 2) {
+    y = (y - 1)
+  }
+  era := (y/400)
+  yoe := (y - (era * 400))
+  mp := 9
+  if (m &gt; 2) {
+    mp = (m - 3)
+  } else {
+    mp = (m + 9)
+  }
+  doy := (((((153 * mp) + 2)/5) + d) - 1)
+  doe := ((((yoe * 365) + (yoe/4)) - (yoe/100)) + doy)
+  return (((era * 146097) + doe) - 719468)
+}
+func next_milestone(days int) int {
+  a := (((days/100) + 1) * 100)
+  b := (((days/365) + 1) * 365)
+  if (a &lt; b) {
+    return a
+  }
+  return b
+}
+func main() {
+  s := dfc(2023, 2, 14)
+  e := dfc(2026, 12, 1)
+  n := (e - s)
+  fmt.Println((&quot;days together: &quot; + strconv.Itoa(n)))
+  fmt.Println((&quot;next milestone: day &quot; + strconv.Itoa(next_milestone(n))))
+  fmt.Println((&quot;days to go: &quot; + strconv.Itoa((next_milestone(n) - n))))
+}
+
+var _ = strconv.Itoa
+</pre></div><div class="pane" data-i=4><pre class=code>// Days Together Counter. Author: Amer Karim
+public class Main {
+static long[] fillj(long[] a, long v) { java.util.Arrays.fill(a, v); return a; }
+static long dfc(long y, long m, long d) {
+  if ((m &lt;= 2L)) {
+    y = (y - 1L);
+  }
+  long era = (y/400L);
+  long yoe = (y - (era * 400L));
+  long mp = 9L;
+  if ((m &gt; 2L)) {
+    mp = (m - 3L);
+  } else {
+    mp = (m + 9L);
+  }
+  long doy = (((((153L * mp) + 2L)/5L) + d) - 1L);
+  long doe = ((((yoe * 365L) + (yoe/4L)) - (yoe/100L)) + doy);
+  return (((era * 146097L) + doe) - 719468L);
+}
+static long next_milestone(long days) {
+  long a = (((days/100L) + 1L) * 100L);
+  long b = (((days/365L) + 1L) * 365L);
+  if ((a &lt; b)) {
+    return a;
+  }
+  return b;
+}
+public static void main(String[] args) {
+  long s = dfc(2023L, 2L, 14L);
+  long e = dfc(2026L, 12L, 1L);
+  long n = (e - s);
+  System.out.println((&quot;days together: &quot; + String.valueOf(n)));
+  System.out.println((&quot;next milestone: day &quot; + String.valueOf(next_milestone(n))));
+  System.out.println((&quot;days to go: &quot; + String.valueOf((next_milestone(n) - n))));
+}
+}
+</pre></div></details></div></section><footer><b>AMER KARIM</b><p class=small>كل حاجة بتشتغل في المتصفح عندك.</p></footer><script>function dfc(y, m, d) {
+  if ((m <= 2)) {
+    y = (y - 1);
+  }
+  let era = Math.floor(y/400);
+  let yoe = (y - (era * 400));
+  let mp = 9;
+  if ((m > 2)) {
+    mp = (m - 3);
+  } else {
+    mp = (m + 9);
+  }
+  let doy = ((Math.floor(((153 * mp) + 2)/5) + d) - 1);
+  let doe = ((((yoe * 365) + Math.floor(yoe/4)) - Math.floor(yoe/100)) + doy);
+  return (((era * 146097) + doe) - 719468);
+}
+function next_milestone(days) {
+  let a = ((Math.floor(days/100) + 1) * 100);
+  let b = ((Math.floor(days/365) + 1) * 365);
+  if ((a < b)) {
+    return a;
+  }
+  return b;
+}
+
+const MON=['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const K='ak_days_together_counter';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}S.visits=(S.visits||0)+1;
+const Q=new URLSearchParams(location.search);
+const cv=document.getElementById('sky'),g=cv.getContext('2d'),tip=document.getElementById('tip');let W,H,DPR=Math.min(2,devicePixelRatio||1);
+function rs(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0)}rs();addEventListener('resize',rs);
+const today=new Date(),T0=dfc(today.getFullYear(),today.getMonth()+1,today.getDate());
+let Y0=2015,Y1=today.getFullYear();
+function fill(id,vals,fmt){const e=document.getElementById(id);e.innerHTML=vals.map(v=>'<div data-v="'+v+'">'+fmt(v)+'</div>').join('');return e}
+const wy=fill('wy',Array.from({length:Y1-Y0+1},(_,i)=>Y0+i),v=>v),wm=fill('wm',Array.from({length:12},(_,i)=>i+1),v=>MON[v-1]),wd=fill('wd',Array.from({length:31},(_,i)=>i+1),v=>v);
+function wval(e){const i=Math.round(e.scrollTop/44);const k=e.children[Math.max(0,Math.min(e.children.length-1,i))];return +k.dataset.v}
+function wset(e,v){const k=[...e.children].findIndex(x=>+x.dataset.v==v);e.scrollTop=k*44;[...e.children].forEach((x,i)=>x.classList.toggle('sel',i==k))}
+let user=false,D={y:2023,m:2,d:14};if(S.a){const p=S.a.split('-').map(Number);D={y:p[0],m:p[1],d:p[2]};user=true}
+let N=0,shown=0,P=[],hov=-1,tipT=0;
+function ymd(n){const dt=new Date(Date.UTC(D.y,D.m-1,D.d+n));return dt}
+function setDate(y,m,d,fromWheel){const dim=new Date(y,m,0).getDate();if(d>dim)d=dim;D={y,m,d};const s=dfc(y,m,d);N=T0-s;if(N<0)N=0;shown=0;S.a=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+ if(!fromWheel){wset(wy,y);wset(wm,m);wset(wd,d)}
+ const tot=Math.min(6000,Math.max(N+1,next_milestone(N)+1));P=[];const c=Math.min(W,H)*.47/Math.sqrt(tot);for(let i=0;i<tot;i++){const a=i*2.399963,r=c*Math.sqrt(i+.5);P.push([Math.cos(a)*r,Math.sin(a)*r,i])}
+ document.getElementById('sub').textContent=N==0?'اختار تاريخ في الماضي':'يوم سوا، يعني '+Math.floor(N/7)+' أسبوع';
+ const m1=next_milestone(N);const list=[];let q=N;for(let i=0;i<3;i++){q=i==0?m1:next_milestone(q);list.push(q)}
+ document.getElementById('ms').innerHTML=list.map(v=>{const dt=ymd(v);return '<div class=card><h4>اليوم '+v+'</h4><p>'+WD[dt.getUTCDay()]+' '+dt.getUTCDate()+' '+MON[dt.getUTCMonth()]+' '+dt.getUTCFullYear()+'<br>باقي '+(v-N)+' يوم</p></div>'}).join('')}
+let to;function onwheel(){user=true;clearTimeout(to);to=setTimeout(()=>{const y=wval(wy),m=wval(wm),d=wval(wd);if(y==D.y&&m==D.m&&d==D.d)return;[wy,wm,wd].forEach(e=>[...e.children].forEach(x=>x.classList.toggle('sel',false)));[wy,wm,wd].forEach(e=>{const i=Math.round(e.scrollTop/44);e.children[i]&&e.children[i].classList.add('sel')});setDate(y,m,d,true)},120)}
+[wy,wm,wd].forEach(e=>{e.addEventListener('scroll',onwheel);e.addEventListener('click',ev=>{const t=ev.target.closest('[data-v]');if(t){e.scrollTo({top:[...e.children].indexOf(t)*44,behavior:'smooth'})}})});
+document.querySelectorAll('.chips2 button').forEach(b=>b.onclick=()=>{user=true;const p=b.dataset.d.split('-').map(Number);setDate(p[0],p[1],p[2])});
+function heart(x,y,s){g.beginPath();g.moveTo(x,y+s*.3);g.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);g.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);g.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);g.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);g.fill()}
+function ms(i){return i>0&&(i%100==0||i%365==0)}
+let rot=0,tt=0,paused=false;
+function frame(){tt++;rot+=.0008;shown=Math.min(N,shown+Math.max(2,N/90));document.getElementById('cnt').textContent=Math.floor(shown).toLocaleString('en');
+ g.clearRect(0,0,W,H);g.save();g.translate(W/2,H/2);g.rotate(rot);
+ for(let k=0;k<P.length;k++){const p=P[k],i=p[2];const lit=i<=shown;if(lit){const h=345-(i/Math.max(1,N))*300;g.fillStyle='hsla('+h+',90%'+','+(60+8*Math.sin(tt*.05+i))+'%,.95)';const r=ms(i)?0:1.6;if(!ms(i)){g.beginPath();g.arc(p[0],p[1],r+(hov==i?3:0),0,7);g.fill()}}else{g.fillStyle='rgba(183,191,210,.22)';g.beginPath();g.arc(p[0],p[1],1,0,7);g.fill()}
+  if(ms(i)){g.fillStyle=lit?'#fca311':'rgba(252,163,17,.35)';heart(p[0]-5,p[1]-5,10+(lit?2*Math.sin(tt*.06):0))}}
+ g.restore();
+ if(!user&&tt%900==0){const A=[[2023,2,14],[2020,6,1],[2025,8,9],[2019,12,24]];const a=A[(tt/900)%A.length];setDate(a[0],a[1],a[2])}
+ if(tipT>0){tipT--;if(!tipT)tip.style.opacity=0}
+ if(!paused)requestAnimationFrame(frame)}
+function at(ev){const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)-W/2,y=(ev.clientY-r.top)-H/2;const c=Math.cos(-rot),s=Math.sin(-rot);const px=x*c-y*s,py=x*s+y*c;let b=-1,bd=1e9;for(const p of P){const d=(p[0]-px)**2+(p[1]-py)**2;if(d<bd){bd=d;b=p[2]}}return bd<400?[b,ev.clientX-r.left,ev.clientY-r.top]:null}
+function pt(ev){const h=at(ev);if(!h){hov=-1;return}hov=h[0];const dt=ymd(h[0]);tip.innerHTML='اليوم '+h[0]+': '+WD[dt.getUTCDay()]+' '+dt.getUTCDate()+' '+MON[dt.getUTCMonth()]+' '+dt.getUTCFullYear()+(h[0]>N?' (لسه جاي)':'');tip.style.left=h[1]+'px';tip.style.top=h[2]+'px';tip.style.opacity=1;tipT=90}
+cv.addEventListener('pointermove',pt);cv.addEventListener('pointerdown',pt);
+document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!paused)requestAnimationFrame(frame)});
+setInterval(()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},2000);
+setDate(D.y,D.m,D.d);if(+Q.get('warm')>0){shown=N}
+setTimeout(()=>{wset(wy,D.y);wset(wm,D.m);wset(wd,D.d)},60);
+frame();
+document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){var i=b.dataset.i;document.querySelectorAll(".tab,.pane").forEach(function(n){n.classList.toggle("on",n.dataset.i===i)})}});
+</script></body></html>

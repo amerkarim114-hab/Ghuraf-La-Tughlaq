@@ -1,0 +1,532 @@
+<!doctype html><html lang=ar dir=rtl><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Stable Hearts Matcher | Amer Karim</title><meta name=description content="ست أزواج محتاجين يلاقوا شريك، وكل واحد عنده ترتيب تفضيلات. الخوارزمية بتطلّع توافق مفيش فيه اتنين يفضّلوا بعض على شركائهم."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><style>:root{--ln:rgba(255,255,255,.1);--hdr:rgba(15,26,51,.88);--bg:#0f1a33;--bg2:#14213d;--card:#1b2b4d;--tx:#f4f1ea;--mut:#b7bfd2;--gold:#fca311;--rose:#e5677e;--r:18px}
+[data-theme=light]{--ln:rgba(20,33,61,.14);--hdr:rgba(246,243,236,.9);--bg:#f6f3ec;--bg2:#ece5d6;--card:#fff;--tx:#14213d;--mut:#4a5470;--gold:#a85a00;--rose:#b8324f}
+[data-theme=light] .btn.pri{color:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.9;font-size:17px;direction:rtl;height:auto;overflow:auto}
+a{color:var(--gold);text-decoration:none}
+.en{font-family:Georgia,'Times New Roman',serif;direction:ltr;unicode-bidi:isolate}
+canvas#c{position:fixed;inset:0;z-index:0;opacity:.28;pointer-events:none}
+.top,.hero,.sec,footer{position:relative;z-index:2}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--hdr);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);font-family:Georgia,serif;font-weight:700;font-size:19px;direction:ltr;letter-spacing:2px}
+.logo{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--bg2);color:var(--gold);font-size:15px;border:1px solid var(--gold);letter-spacing:0}
+nav{display:flex;gap:6px;align-items:center}nav a{color:var(--mut);padding:6px 12px;border-radius:999px;font-weight:500}nav a:hover{color:var(--tx);background:var(--ln)}
+.tg{background:none;border:1px solid var(--ln);color:var(--tx);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit}
+.burger{display:none;background:none;border:0;padding:8px;cursor:pointer}.burger i{display:block;width:24px;height:2px;background:var(--tx);margin:5px 0}
+.hero{text-align:center;padding:84px 20px 56px;overflow:hidden;background:linear-gradient(180deg,rgba(20,33,61,.82),rgba(15,26,51,.9))}
+[data-theme=light] .hero{background:linear-gradient(180deg,rgba(236,229,214,.9),rgba(246,243,236,.92))}
+.glow{position:absolute;inset:-40% 20% auto;height:420px;background:radial-gradient(circle,rgba(252,163,17,.22),transparent 65%);pointer-events:none}
+.hello{color:var(--gold);letter-spacing:.5px;margin:0 0 8px;position:relative}
+h1{margin:0;position:relative}h1 .en{display:block;font-size:clamp(40px,9vw,88px);line-height:1.1;font-weight:700}
+h1 small{display:block;font-family:'Amiri',serif;font-size:clamp(26px,5vw,40px);color:var(--gold);font-weight:400;margin-top:6px}
+.lead{max-width:640px;margin:22px auto;color:var(--mut);font-size:19px;position:relative}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);background:none;font:inherit;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--gold);color:#1a1200}.btn:hover{filter:brightness(1.1)}
+.stats{list-style:none;display:flex;justify-content:center;gap:clamp(18px,6vw,60px);padding:0;margin:44px 0 0;flex-wrap:wrap;position:relative}
+.stats b{display:block;font-size:34px;color:var(--tx);line-height:1.2}.stats span{color:var(--mut);font-size:15px}
+.sec{padding:64px 20px;background:var(--bg)}.alt{background:var(--bg2)}.sec>.rv{max-width:1060px;margin-inline:auto}
+.sec>*{}
+h2{font-size:clamp(28px,5vw,40px);margin:0 0 6px;line-height:1.4}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--gold);margin-top:6px}
+h3{color:var(--gold);font-size:21px;margin:22px 0 6px}
+.sub{color:var(--mut);margin:14px 0 26px}.sec p,.sec li{color:var(--mut)}.sec p b,.sec li b{color:var(--tx)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0}.cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:22px 0}
+.card{background:var(--card);border-radius:var(--r);padding:24px;border:1px solid var(--ln);transition:.15s}.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card h4{margin:0 0 6px;color:var(--gold);font-size:21px}.card p{margin:0}
+.card .n{font-size:44px;font-weight:800;color:rgba(252,163,17,.18);float:left;line-height:1}
+.tbl{overflow:auto;border-radius:var(--r);border:1px solid var(--ln);background:var(--card);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}th{color:var(--gold);text-align:right;padding:12px 16px;border-bottom:1px solid var(--ln);font-weight:700}td{padding:10px 16px;border-bottom:1px solid var(--ln);color:var(--tx)}tr:last-child td{border-bottom:0}
+.chips{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:10px}.chips li{background:var(--card);border:1px solid var(--ln);padding:8px 18px;border-radius:999px;color:var(--tx)}
+blockquote{margin:22px 0;padding:24px;border-right:4px solid var(--gold);background:var(--card);border-radius:var(--r);font-family:'Amiri',serif;font-size:26px;color:var(--tx)}
+details{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700;color:var(--tx)}details p{margin:8px 0 0}
+.lab{background:var(--card);border:1px solid rgba(252,163,17,.35);border-radius:var(--r);padding:26px;max-width:720px;margin:20px auto 0;direction:ltr;text-align:left}
+.lab #hint{color:var(--mut);margin-bottom:10px;font-size:15px}
+.lab input{width:100%;padding:14px 18px;border-radius:14px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;margin:6px 0}
+.lab input:focus{outline:2px solid var(--gold)}
+.lab #out{margin-top:14px;padding:16px;border-radius:14px;background:var(--bg2);border:1px solid var(--ln);color:var(--gold);font-family:'Courier New',monospace;font-size:16px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+pre.code{direction:ltr;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:var(--r);padding:18px;overflow:auto;font-size:13px;line-height:1.6;max-height:420px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;direction:ltr}.tab{padding:7px 18px;border-radius:999px;border:1px solid var(--ln);background:none;color:var(--tx);font:inherit;cursor:pointer}.tab.on{background:var(--gold);color:#1a1200;border-color:var(--gold);font-weight:700}.pane{display:none}.pane.on{display:block}.fn{direction:ltr;text-align:left;color:var(--gold);margin:0 0 6px;font-size:14px}
+.lab2{position:relative;z-index:2;height:80vh;pointer-events:none;padding:30px 20px;text-align:center}.lab2 h2,.lab2 p{display:inline-block;background:rgba(15,26,51,.85);padding:6px 16px;border-radius:12px;margin:4px}.lab2 h2::after{display:none}.expl canvas#c{opacity:1;pointer-events:auto}#hud{position:fixed;left:12px;bottom:12px;z-index:6;direction:ltr;text-align:left;background:rgba(15,26,51,.85);padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.5;color:var(--tx)}
+footer{text-align:center;padding:34px 16px 44px;color:var(--mut);border-top:1px solid var(--ln);background:var(--bg)}footer b{letter-spacing:3px;color:var(--tx);font-family:Georgia,serif}
+.rv{transform:none}
+@media(max-width:760px){.burger{display:block}nav{display:none;position:absolute;top:100%;right:0;left:0;flex-direction:column;background:var(--bg2);padding:10px 14px 16px;border-bottom:1px solid var(--ln);align-items:stretch}nav.open{display:flex}.cards3,.cards2{grid-template-columns:1fr}.hero{padding-top:56px}.sec{padding:46px 16px}}
+</style><script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);document.documentElement.className="js"}catch(e){}</script></head><body class=""><canvas id=c></canvas><header class=top><a class=brand href="#"><span class=logo>AK</span>AMER KARIM</a><button class=burger aria-label=menu onclick="document.querySelector('nav').classList.toggle('open')"><i></i><i></i><i></i></button><nav><a href="#story">المشكلة</a><a href="#algo">الخوارزمية</a><a href="#real">في الحياة الحقيقية</a><a href="#fair">مين بيكسب؟</a><a href="#faq">أسئلة شائعة</a><a href="#lab">الأداة</a><a href="#code">الكود</a><button class=tg onclick="var h=document.documentElement,t=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}">&#9788;</button></nav></header><section class=hero><div class=glow></div><p class=hello>مشروع من عامر كريم</p><h1><span class=en>Stable Hearts Matcher</span><small>محقّق التوافق المستقر (Gale-Shapley)</small></h1><p class=lead>ست أزواج محتاجين يلاقوا شريك، وكل واحد عنده ترتيب تفضيلات. الخوارزمية بتطلّع توافق مفيش فيه اتنين يفضّلوا بعض على شركائهم.</p><div class=cta><a class="btn pri" href="#lab">جرّب الأداة</a><a class=btn href="#code">شوف الكود</a></div><ul class=stats><li><b>1962</b><span>سنة نشر الخوارزمية</span></li><li><b>2012</b><span>جايزة نوبل في الاقتصاد</span></li><li><b>n²</b><span>أقصى عدد عروض</span></li></ul></section><section class="sec alt" id="story"><div class=rv><h2>المشكلة</h2><p>عندنا مجموعتين متساويتين، ولكل فرد ترتيب بأفضل اختياراته. التوافق "المستقر" معناه إنه مفيش اتنين مش مع بعض، وكل واحد فيهم بيفضّل التاني على شريكه الحالي. لو فيه زوج زي ده، هيسيبوا شركائهم.</p></div></section><section class="sec" id="algo"><div class=rv><h2>الخوارزمية</h2><div class=cards2><div class=card><span class=n>1</span><p>كل واحد حر في المجموعة الأولى بيعرض على أفضل واحد لسه ما عرضش عليه.</p></div><div class=card><span class=n>2</span><p>اللي استقبل العرض بياخده مؤقتًا لو كان حر، أو لو العارض أحسن من شريكه الحالي في ترتيبه.</p></div><div class=card><span class=n>3</span><p>اللي اترفض أو اتسابق بيرجع حر ويعرض على اللي بعده.</p></div><div class=card><span class=n>4</span><p>بنكرر لحد ما الكل يتوافق.</p></div></div><p>الخوارزمية بتنتهي دايمًا، وفي أسوأ حالة بعد n² عرض.</p></div></section><section class="sec alt" id="real"><div class=rv><h2>في الحياة الحقيقية</h2><ul><li>توزيع خريجي الطب على المستشفيات في الولايات المتحدة (NRMP).</li><li>توزيع الطلاب على المدارس في مدن كتير.</li><li>مطابقة المتبرعين بالكلى مع المرضى.</li></ul><p>ديفيد جيل ولويد شابلي نشروها سنة 1962، وشابلي وألفين روث خدوا جايزة نوبل في الاقتصاد سنة 2012 على التطبيقات.</p></div></section><section class="sec" id="fair"><div class=rv><h2>مين بيكسب؟</h2><p>الجهة اللي بتعرض (المقترحين) بتاخد أفضل شريك ممكن في أي توافق مستقر، والجهة المستقبِلة بتاخد أسوأ شريك ممكن. جرّب تبدّل الأدوار في الكود وشوف الفرق.</p></div></section><section class="sec alt" id="faq"><div class=rv><h2>أسئلة شائعة</h2><details><summary>التفضيلات جاية منين؟</summary><p>بتتولّد من رقم بذرة (seed) بمولّد خطي توافقي ومزج Fisher-Yates، فنفس الرقم يدي نفس النتيجة في اللغات الخمس.</p></details></div></section><section class="sec alt" id="lab"><div class=rv><h2>جرّبها بنفسك</h2><p class=sub>الأداة دي بتشغّل نفس الخوارزمية اللي في الكود، مباشرة في المتصفح.</p><div class=lab><div id=hint>Type any seed word. The same seed gives the same matches in every language.</div><input id=i1 placeholder="Seed word"><input id=i2 placeholder="" style="display:none"><div id=out></div></div></div></section><section class="sec" id="code"><div class=rv><h2>الكود بخمس لغات</h2><p class=sub>نفس الخوارزمية مكتوبة بخمس لغات: Python وJavaScript وC++ وGo وJava. أمر <code>bash code/run_all.sh</code> بيشغّلهم كلهم ويتأكد إن الناتج متطابق حرفيًا، والـ GitHub Action بيعمل نفس الشيء مع كل push.</p><div class=tabs><button class="tab on" data-i=0>Python</button><button class="tab" data-i=1>JavaScript</button><button class="tab" data-i=2>C++</button><button class="tab" data-i=3>Go</button><button class="tab" data-i=4>Java</button></div><div class="pane on" data-i=0><p class=fn>code/algo.py</p><pre class=code># Stable Hearts Matcher. Author: Amer Karim
+def rnd(s: int) -&gt; int:
+    return (s * 75 + 74) % 65537
+
+def hsh(w: str) -&gt; int:
+    h = 7
+    for i in range(len(w)):
+        h = (h * 31 + ord(w[i])) % 65537
+    return h
+
+def shuf(a: list, off: int, n: int, seed: int) -&gt; int:
+    j = n - 1
+    while j &gt; 0:
+        seed = rnd(seed)
+        k = seed % (j + 1)
+        t = a[off + j]
+        a[off + j] = a[off + k]
+        a[off + k] = t
+        j = j - 1
+    return seed
+
+def match(seed: int) -&gt; str:
+    n = 6
+    pm = [0] * 36
+    pw = [0] * 36
+    for i in range(n):
+        for j in range(n):
+            pm[i * n + j] = j
+            pw[i * n + j] = j
+    for i in range(n):
+        seed = shuf(pm, i * n, n, seed)
+        seed = shuf(pw, i * n, n, seed)
+    rank = [0] * 36
+    for w in range(n):
+        for j in range(n):
+            rank[w * n + pw[w * n + j]] = j
+    nxt = [0] * 6
+    hm = [99] * 6
+    wh = [99] * 6
+    for r in range(40):
+        for m in range(n):
+            if hm[m] == 99:
+                w = pm[m * n + nxt[m]]
+                nxt[m] = nxt[m] + 1
+                if wh[w] == 99:
+                    wh[w] = m
+                    hm[m] = w
+                else:
+                    cur = wh[w]
+                    if rank[w * n + m] &lt; rank[w * n + cur]:
+                        wh[w] = m
+                        hm[m] = w
+                        hm[cur] = 99
+    o = &quot;&quot;
+    for m in range(n):
+        o = o + &quot;A&quot; + str(m + 1) + &quot;-B&quot; + str(hm[m] + 1) + &quot; &quot;
+    return o
+
+def main():
+    print(match(hsh(&quot;moon&quot;)))
+    print(match(hsh(&quot;forever&quot;)))
+
+main()
+</pre></div><div class="pane" data-i=1><p class=fn>code/algo.js</p><pre class=code>// Stable Hearts Matcher. Author: Amer Karim
+function rnd(s) {
+  return (((s * 75) + 74)%65537);
+}
+function hsh(w) {
+  let h = 7;
+  for (let i = 0; i &lt; w.length; i++) {
+    h = (((h * 31) + w.charCodeAt(i))%65537);
+  }
+  return h;
+}
+function shuf(a, off, n, seed) {
+  let j = (n - 1);
+  while ((j &gt; 0)) {
+    seed = rnd(seed);
+    let k = (seed%(j + 1));
+    let t = a[(off + j)];
+    a[(off + j)] = a[(off + k)];
+    a[(off + k)] = t;
+    j = (j - 1);
+  }
+  return seed;
+}
+function match(seed) {
+  let n = 6;
+  let pm = new Array(36).fill(0);
+  let pw = new Array(36).fill(0);
+  for (let i = 0; i &lt; n; i++) {
+    for (let j = 0; j &lt; n; j++) {
+      pm[((i * n) + j)] = j;
+      pw[((i * n) + j)] = j;
+    }
+  }
+  for (let i = 0; i &lt; n; i++) {
+    seed = shuf(pm, (i * n), n, seed);
+    seed = shuf(pw, (i * n), n, seed);
+  }
+  let rank = new Array(36).fill(0);
+  for (let w = 0; w &lt; n; w++) {
+    for (let j = 0; j &lt; n; j++) {
+      rank[((w * n) + pw[((w * n) + j)])] = j;
+    }
+  }
+  let nxt = new Array(6).fill(0);
+  let hm = new Array(6).fill(99);
+  let wh = new Array(6).fill(99);
+  for (let r = 0; r &lt; 40; r++) {
+    for (let m = 0; m &lt; n; m++) {
+      if ((hm[m] == 99)) {
+        let w = pm[((m * n) + nxt[m])];
+        nxt[m] = (nxt[m] + 1);
+        if ((wh[w] == 99)) {
+          wh[w] = m;
+          hm[m] = w;
+        } else {
+          let cur = wh[w];
+          if ((rank[((w * n) + m)] &lt; rank[((w * n) + cur)])) {
+            wh[w] = m;
+            hm[m] = w;
+            hm[cur] = 99;
+          }
+        }
+      }
+    }
+  }
+  let o = &quot;&quot;;
+  for (let m = 0; m &lt; n; m++) {
+    o = (((((o + &quot;A&quot;) + String((m + 1))) + &quot;-B&quot;) + String((hm[m] + 1))) + &quot; &quot;);
+  }
+  return o;
+}
+function main() {
+  console.log(match(hsh(&quot;moon&quot;)));
+  console.log(match(hsh(&quot;forever&quot;)));
+}
+main();
+</pre></div><div class="pane" data-i=2><p class=fn>code/algo.cpp</p><pre class=code>// Stable Hearts Matcher. Author: Amer Karim
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+long long rnd(long long s) {
+  return (((s * 75) + 74)%65537);
+}
+long long hsh(std::string w) {
+  long long h = 7;
+  for (long long i = 0; i &lt; (long long)w.size(); i++) {
+    h = (((h * 31) + (long long)(unsigned char)w[i])%65537);
+  }
+  return h;
+}
+long long shuf(std::vector&lt;long long&gt;&amp; a, long long off, long long n, long long seed) {
+  long long j = (n - 1);
+  while ((j &gt; 0)) {
+    seed = rnd(seed);
+    long long k = (seed%(j + 1));
+    long long t = a[(off + j)];
+    a[(off + j)] = a[(off + k)];
+    a[(off + k)] = t;
+    j = (j - 1);
+  }
+  return seed;
+}
+std::string match(long long seed) {
+  long long n = 6;
+  std::vector&lt;long long&gt; pm = std::vector&lt;long long&gt;((size_t)(36),0);
+  std::vector&lt;long long&gt; pw = std::vector&lt;long long&gt;((size_t)(36),0);
+  for (long long i = 0; i &lt; n; i++) {
+    for (long long j = 0; j &lt; n; j++) {
+      pm[((i * n) + j)] = j;
+      pw[((i * n) + j)] = j;
+    }
+  }
+  for (long long i = 0; i &lt; n; i++) {
+    seed = shuf(pm, (i * n), n, seed);
+    seed = shuf(pw, (i * n), n, seed);
+  }
+  std::vector&lt;long long&gt; rank = std::vector&lt;long long&gt;((size_t)(36),0);
+  for (long long w = 0; w &lt; n; w++) {
+    for (long long j = 0; j &lt; n; j++) {
+      rank[((w * n) + pw[((w * n) + j)])] = j;
+    }
+  }
+  std::vector&lt;long long&gt; nxt = std::vector&lt;long long&gt;((size_t)(6),0);
+  std::vector&lt;long long&gt; hm = std::vector&lt;long long&gt;((size_t)(6),99);
+  std::vector&lt;long long&gt; wh = std::vector&lt;long long&gt;((size_t)(6),99);
+  for (long long r = 0; r &lt; 40; r++) {
+    for (long long m = 0; m &lt; n; m++) {
+      if ((hm[m] == 99)) {
+        long long w = pm[((m * n) + nxt[m])];
+        nxt[m] = (nxt[m] + 1);
+        if ((wh[w] == 99)) {
+          wh[w] = m;
+          hm[m] = w;
+        } else {
+          long long cur = wh[w];
+          if ((rank[((w * n) + m)] &lt; rank[((w * n) + cur)])) {
+            wh[w] = m;
+            hm[m] = w;
+            hm[cur] = 99;
+          }
+        }
+      }
+    }
+  }
+  std::string o = &quot;&quot;;
+  for (long long m = 0; m &lt; n; m++) {
+    o = (((((o + &quot;A&quot;) + std::to_string((m + 1))) + &quot;-B&quot;) + std::to_string((hm[m] + 1))) + &quot; &quot;);
+  }
+  return o;
+}
+int main() {
+  std::cout &lt;&lt; match(hsh(&quot;moon&quot;)) &lt;&lt; &quot;\n&quot;;
+  std::cout &lt;&lt; match(hsh(&quot;forever&quot;)) &lt;&lt; &quot;\n&quot;;
+  return 0;
+}
+</pre></div><div class="pane" data-i=3><p class=fn>code/algo.go</p><pre class=code>// Stable Hearts Matcher. Author: Amer Karim
+package main
+
+import (
+	&quot;fmt&quot;
+	&quot;strconv&quot;
+)
+
+func fill(a []int, v int) []int {
+	for i := range a {
+		a[i] = v
+	}
+	return a
+}
+
+func rnd(s int) int {
+  return (((s * 75) + 74)%65537)
+}
+func hsh(w string) int {
+  h := 7
+  for i := 0; i &lt; len(w); i++ {
+    h = (((h * 31) + int(w[i]))%65537)
+  }
+  return h
+}
+func shuf(a []int, off int, n int, seed int) int {
+  j := (n - 1)
+  for (j &gt; 0) {
+    seed = rnd(seed)
+    k := (seed%(j + 1))
+    t := a[(off + j)]
+    a[(off + j)] = a[(off + k)]
+    a[(off + k)] = t
+    j = (j - 1)
+  }
+  return seed
+}
+func match(seed int) string {
+  n := 6
+  pm := fill(make([]int, 36), 0)
+  pw := fill(make([]int, 36), 0)
+  for i := 0; i &lt; n; i++ {
+    for j := 0; j &lt; n; j++ {
+      pm[((i * n) + j)] = j
+      pw[((i * n) + j)] = j
+    }
+  }
+  for i := 0; i &lt; n; i++ {
+    seed = shuf(pm, (i * n), n, seed)
+    seed = shuf(pw, (i * n), n, seed)
+  }
+  rank := fill(make([]int, 36), 0)
+  for w := 0; w &lt; n; w++ {
+    for j := 0; j &lt; n; j++ {
+      rank[((w * n) + pw[((w * n) + j)])] = j
+    }
+  }
+  nxt := fill(make([]int, 6), 0)
+  hm := fill(make([]int, 6), 99)
+  wh := fill(make([]int, 6), 99)
+  for r := 0; r &lt; 40; r++ {
+    for m := 0; m &lt; n; m++ {
+      if (hm[m] == 99) {
+        w := pm[((m * n) + nxt[m])]
+        nxt[m] = (nxt[m] + 1)
+        if (wh[w] == 99) {
+          wh[w] = m
+          hm[m] = w
+        } else {
+          cur := wh[w]
+          if (rank[((w * n) + m)] &lt; rank[((w * n) + cur)]) {
+            wh[w] = m
+            hm[m] = w
+            hm[cur] = 99
+          }
+        }
+      }
+    }
+  }
+  o := &quot;&quot;
+  for m := 0; m &lt; n; m++ {
+    o = (((((o + &quot;A&quot;) + strconv.Itoa((m + 1))) + &quot;-B&quot;) + strconv.Itoa((hm[m] + 1))) + &quot; &quot;)
+  }
+  return o
+}
+func main() {
+  fmt.Println(match(hsh(&quot;moon&quot;)))
+  fmt.Println(match(hsh(&quot;forever&quot;)))
+}
+
+var _ = strconv.Itoa
+</pre></div><div class="pane" data-i=4><p class=fn>code/Algo.java</p><pre class=code>// Stable Hearts Matcher. Author: Amer Karim
+public class Main {
+static long[] fillj(long[] a, long v) { java.util.Arrays.fill(a, v); return a; }
+static long rnd(long s) {
+  return (((s * 75L) + 74L)%65537L);
+}
+static long hsh(String w) {
+  long h = 7L;
+  for (long i = 0; i &lt; w.length(); i++) {
+    h = (((h * 31L) + (long)w.charAt((int)(i)))%65537L);
+  }
+  return h;
+}
+static long shuf(long[] a, long off, long n, long seed) {
+  long j = (n - 1L);
+  while ((j &gt; 0L)) {
+    seed = rnd(seed);
+    long k = (seed%(j + 1L));
+    long t = a[(int)((off + j))];
+    a[(int)((off + j))] = a[(int)((off + k))];
+    a[(int)((off + k))] = t;
+    j = (j - 1L);
+  }
+  return seed;
+}
+static String match(long seed) {
+  long n = 6L;
+  long[] pm = fillj(new long[(int)(36L)], 0L);
+  long[] pw = fillj(new long[(int)(36L)], 0L);
+  for (long i = 0; i &lt; n; i++) {
+    for (long j = 0; j &lt; n; j++) {
+      pm[(int)(((i * n) + j))] = j;
+      pw[(int)(((i * n) + j))] = j;
+    }
+  }
+  for (long i = 0; i &lt; n; i++) {
+    seed = shuf(pm, (i * n), n, seed);
+    seed = shuf(pw, (i * n), n, seed);
+  }
+  long[] rank = fillj(new long[(int)(36L)], 0L);
+  for (long w = 0; w &lt; n; w++) {
+    for (long j = 0; j &lt; n; j++) {
+      rank[(int)(((w * n) + pw[(int)(((w * n) + j))]))] = j;
+    }
+  }
+  long[] nxt = fillj(new long[(int)(6L)], 0L);
+  long[] hm = fillj(new long[(int)(6L)], 99L);
+  long[] wh = fillj(new long[(int)(6L)], 99L);
+  for (long r = 0; r &lt; 40L; r++) {
+    for (long m = 0; m &lt; n; m++) {
+      if ((hm[(int)(m)] == 99L)) {
+        long w = pm[(int)(((m * n) + nxt[(int)(m)]))];
+        nxt[(int)(m)] = (nxt[(int)(m)] + 1L);
+        if ((wh[(int)(w)] == 99L)) {
+          wh[(int)(w)] = m;
+          hm[(int)(m)] = w;
+        } else {
+          long cur = wh[(int)(w)];
+          if ((rank[(int)(((w * n) + m))] &lt; rank[(int)(((w * n) + cur))])) {
+            wh[(int)(w)] = m;
+            hm[(int)(m)] = w;
+            hm[(int)(cur)] = 99L;
+          }
+        }
+      }
+    }
+  }
+  String o = &quot;&quot;;
+  for (long m = 0; m &lt; n; m++) {
+    o = (((((o + &quot;A&quot;) + String.valueOf((m + 1L))) + &quot;-B&quot;) + String.valueOf((hm[(int)(m)] + 1L))) + &quot; &quot;);
+  }
+  return o;
+}
+public static void main(String[] args) {
+  System.out.println(match(hsh(&quot;moon&quot;)));
+  System.out.println(match(hsh(&quot;forever&quot;)));
+}
+}
+</pre></div><h3>الناتج (واحد في اللغات الخمس)</h3><pre class=code>A1-B1 A2-B6 A3-B4 A4-B2 A5-B5 A6-B3 
+A1-B2 A2-B5 A3-B6 A4-B3 A5-B4 A6-B1 
+</pre></div></section><footer><b>AMER KARIM</b><p class=small>كل الحسابات بتشتغل في المتصفح عندك. الكود مفتوح على GitHub.</p></footer><script>
+function rnd(s) {
+  return (((s * 75) + 74)%65537);
+}
+function hsh(w) {
+  let h = 7;
+  for (let i = 0; i < w.length; i++) {
+    h = (((h * 31) + w.charCodeAt(i))%65537);
+  }
+  return h;
+}
+function shuf(a, off, n, seed) {
+  let j = (n - 1);
+  while ((j > 0)) {
+    seed = rnd(seed);
+    let k = (seed%(j + 1));
+    let t = a[(off + j)];
+    a[(off + j)] = a[(off + k)];
+    a[(off + k)] = t;
+    j = (j - 1);
+  }
+  return seed;
+}
+function match(seed) {
+  let n = 6;
+  let pm = new Array(36).fill(0);
+  let pw = new Array(36).fill(0);
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      pm[((i * n) + j)] = j;
+      pw[((i * n) + j)] = j;
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    seed = shuf(pm, (i * n), n, seed);
+    seed = shuf(pw, (i * n), n, seed);
+  }
+  let rank = new Array(36).fill(0);
+  for (let w = 0; w < n; w++) {
+    for (let j = 0; j < n; j++) {
+      rank[((w * n) + pw[((w * n) + j)])] = j;
+    }
+  }
+  let nxt = new Array(6).fill(0);
+  let hm = new Array(6).fill(99);
+  let wh = new Array(6).fill(99);
+  for (let r = 0; r < 40; r++) {
+    for (let m = 0; m < n; m++) {
+      if ((hm[m] == 99)) {
+        let w = pm[((m * n) + nxt[m])];
+        nxt[m] = (nxt[m] + 1);
+        if ((wh[w] == 99)) {
+          wh[w] = m;
+          hm[m] = w;
+        } else {
+          let cur = wh[w];
+          if ((rank[((w * n) + m)] < rank[((w * n) + cur)])) {
+            wh[w] = m;
+            hm[m] = w;
+            hm[cur] = 99;
+          }
+        }
+      }
+    }
+  }
+  let o = "";
+  for (let m = 0; m < n; m++) {
+    o = (((((o + "A") + String((m + 1))) + "-B") + String((hm[m] + 1))) + " ");
+  }
+  return o;
+}
+
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const K='ak_stable_hearts_matcher',Q=new URLSearchParams(location.search);let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}S.visits=(S.visits||0)+1;S.n=S.n||0;
+setInterval(()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},2000);
+const i1=document.getElementById('i1'),i2=document.getElementById('i2'),out=document.getElementById('out');
+const SAMPLES=[["moon"], ["forever"], ["stars"], ["home"]];let user=false,T=0,paused=false;
+function setIn(a,b){i1.value=a;i2.value=b||''}
+if(S.a!==undefined){setIn(S.a,S.b);user=true}else setIn(...SAMPLES[0]);
+function calc(){const a=i1.value,b=i2.value;S.a=a;S.b=b;try{out.textContent=(function(a,b){const m=match(hsh(a||'x')).trim().split(' ');return 'Stable pairs:\n'+m.join('   ');})(a,b)}catch(e){out.textContent='...'}}
+i1.oninput=i2.oninput=()=>{user=true;calc()};calc();
+setInterval(()=>{if(!user&&!paused){S.n++;const s=SAMPLES[S.n%SAMPLES.length];setIn(...s);calc();delete S.a}},6000);
+let ST=[];for(let i=0;i<160;i++)ST.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.3,p:Math.random()*6});
+function frame(){g.fillStyle='rgba(4,4,20,.35)';g.fillRect(0,0,W,H);ST.forEach(s=>{const a=.4+.6*Math.abs(Math.sin(T*.02+s.p));g.fillStyle='hsla(270,80%,85%,'+a+')';g.beginPath();g.arc(s.x*W,s.y*H,s.r,0,7);g.fill()})}
+document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!paused)requestAnimationFrame(F)});
+function F(){if(paused)return;T++;try{frame()}catch(e){}requestAnimationFrame(F)}
+if(Q.get('warm'))for(let i=0;i<+Q.get('warm');i++){T++;try{frame()}catch(e){}}
+F();
+</script><script>document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){var i=b.dataset.i;document.querySelectorAll(".tab,.pane").forEach(function(n){n.classList.toggle("on",n.dataset.i===i)})}});(function(){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.08});document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});setTimeout(function(){document.querySelectorAll(".rv").forEach(function(n){n.classList.add("in")})},2500)})()</script></body></html>
